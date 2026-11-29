@@ -77,8 +77,8 @@
             Dos grandes palcos às salas de estar, livrarias e garagens. Tudo o que acontece na cidade, num só lugar.
           </p>
           <div class="d-flex flex-wrap gap-3">
-            <a href="#catalogo" class="btn btn-cta-orange">Ver o catálogo &rarr;</a>
-            <a href="#propor" class="btn btn-cta-outline">Propor um encontro</a>
+            <a href="catalogue.html" class="btn btn-cta-orange">Ver o catálogo &rarr;</a>
+            <a href="contact.html" class="btn btn-cta-outline">Propor um encontro</a>
           </div>
         </div>
       </div>
@@ -261,7 +261,96 @@
       </div>
     </section>
      </main>
-      
+
+     <!--SECÇÃO EXPLORAR O SITE -->
+    <section class="explore-section py-5" aria-labelledby="titulo-explora">
+      <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
+        <p class="section-kicker mb-1">NAVEGAR</p>
+        <h2 id="titulo-explora" class="section-title mb-4">Explora o site</h2>
+
+        <!-- Grelha responsiva -->
+        <div class="row g-3 g-md-4">
+
+          <!-- Card 1: Catálogo -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="catalogue.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+              <img src="img/fado01.jpeg" alt="Catálogo de eventos" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="explore-card-title mb-0">Catálogo</h3>
+                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+                </div>
+                <p class="explore-card-text mb-0">Todos os eventos em cartões, ou escolhe um dia no calendário.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card 2: Sobre -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="about.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+              <img src="img/bastidores.sobre-inicio.jpg" alt="Sobre o Fora de Cena" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="explore-card-title mb-0">Sobre</h3>
+                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+                </div>
+                <p class="explore-card-text mb-0">A nossa história, a missão e a equipa por trás do projeto.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card 3: Galeria & FAQ -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="gallery-faq.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+              <img src="img/festa-rua.catalogo.jpg" alt="Galeria e Perguntas Frequentes" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="explore-card-title mb-0">Galeria &amp; FAQ</h3>
+                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+                </div>
+                <p class="explore-card-text mb-0">Fotografias de encontros e as respostas às perguntas mais comuns.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card 4: Contacto -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="contact.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+              <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Contacto" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="explore-card-title mb-0">Contacto</h3>
+                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+                </div>
+                <p class="explore-card-text mb-0">Propos um evento ou fala connosco. Divulgar é grátis.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER PROPOR EVENTO (Fundo de Azulejo) -->
+   <section class="propor-section pattern-azulejo-losango py-3 py-md-4" aria-labelledby="titulo-propor">
+      <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
+        <div class="row">
+          <div class="col-12 col-lg-6">
+
+            <!-- Cartão retangular alinhado à esquerda -->
+            <div class="propor-box p-4">
+              <h2 id="titulo-propor" class="propor-title mb-2">Organizas um pequeno encontro? <span class="propor-accent">Dá-lhe palco.</span></h2>
+              <p class="propor-text mb-3">Concertos em casa, leituras, oficinas, cineclubes de bairro. Se é cultura e acontece no Porto, tem lugar aqui — e é grátis divulgar.</p>
+              <div>
+                <a href="contact.html" class="btn btn-propor-orange">
+                  Propor um evento
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   <!-- footer -->
   <footer class="site-footer mt-auto">
     <div class="container-fluid px-3 px-md-4 px-lg-5 pt-5 pb-4">
