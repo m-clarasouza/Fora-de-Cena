@@ -146,3 +146,94 @@
 [data-bs-theme="dark"] .foto-grelha figcaption {
   color: var(--linha);
 }
+
+
+/* ============ PERGUNTAS FREQUENTES (FAQ) ============ */
+
+/* Espaço entre a galeria e as FAQ */
+.faq {
+  padding-top: 4rem;
+}
+
+.faq h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--noite);
+  margin-bottom: 1rem;
+}
+
+/* Botão "Falar connosco": terracota e em forma de pill (igual ao da página Sobre) */
+.botao-principal {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background-color: var(--terracota);
+  color: var(--texto-claro);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.botao-principal:hover {
+  background-color: var(--tinta);
+  color: var(--texto-claro);
+}
+
+/* Accordion: o Bootstrap usa variáveis próprias (--bs-accordion-...).
+   Em vez de reescrever as regras dele, só trocamos essas variáveis
+   pelas cores do nosso guia de estilo. */
+.perguntas {
+  --bs-accordion-bg: var(--cartao);
+  --bs-accordion-border-color: var(--linha);
+  --bs-accordion-border-radius: var(--raio);
+  --bs-accordion-inner-border-radius: var(--raio);
+  --bs-accordion-btn-color: var(--noite);
+  --bs-accordion-active-bg: var(--areia);
+  --bs-accordion-active-color: var(--tinta);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(220, 98, 52, 0.35); /* terracota transparente */
+}
+
+/* As perguntas usam a fonte de texto (Archivo), não a dos títulos */
+.perguntas .accordion-header {
+  font-family: var(--font-texto);
+  letter-spacing: 0;
+}
+
+.perguntas .accordion-button {
+  font-weight: 500;
+}
+
+.perguntas .accordion-body {
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+
+.perguntas .accordion-body a {
+  color: var(--azulejo);
+}
+
+@media (min-width: 992px) {
+  .faq h2 {
+    font-size: 3rem;
+  }
+}
+
+
+/* ---------- DARK MODE (FAQ) ---------- */
+
+[data-bs-theme="dark"] .faq h2 {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .perguntas {
+  --bs-accordion-bg: rgba(245, 238, 224, 0.06);
+  --bs-accordion-border-color: rgba(245, 238, 224, 0.15);
+  --bs-accordion-btn-color: var(--texto-claro);
+  --bs-accordion-active-bg: rgba(245, 238, 224, 0.12);
+  --bs-accordion-active-color: var(--terracota);
+}
+
+[data-bs-theme="dark"] .perguntas .accordion-body {
+  color: var(--linha);
+}
