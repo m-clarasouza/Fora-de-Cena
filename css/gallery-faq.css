@@ -184,7 +184,7 @@
    Em vez de reescrever as regras dele, só trocamos essas variáveis
    pelas cores do nosso guia de estilo. */
 .perguntas {
-  --bs-accordion-bg: var(--cartao);
+  --bs-accordion-bg: var(--cartao); /* cor dos cartões, segundo o guia de estilo */
   --bs-accordion-border-color: var(--linha);
   --bs-accordion-border-radius: var(--raio);
   --bs-accordion-inner-border-radius: var(--raio);
