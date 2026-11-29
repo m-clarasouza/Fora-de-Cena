@@ -63,8 +63,6 @@
   </header>
 
 
-
-  <!-- Preencha aqui com seu código -->
   <main class="flex-grow-1 py-5">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
 
@@ -190,6 +188,97 @@
             </figure>
           </li>
         </ul>
+      </section>
+
+      <!-- 3. PERGUNTAS FREQUENTES: texto à esquerda e perguntas à direita no computador -->
+      <section id="faq" class="faq">
+        <div class="row g-4 g-lg-5">
+
+          <div class="col-12 col-lg-5">
+            <p class="etiqueta">Perguntas frequentes</p>
+            <h2>Dúvidas?</h2>
+            <p class="introducao">Se não encontrares aqui a resposta, escreve-nos.</p>
+            <a href="contact.html" class="botao-principal">Falar connosco</a>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <!-- COMPONENTE BOOTSTRAP 2: Accordion (data-bs-parent deixa só uma resposta aberta de cada vez) -->
+            <div class="accordion perguntas" id="faqAccordion">
+
+              <!-- Pergunta 1 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#resposta1" aria-expanded="true" aria-controls="resposta1">O que é um evento “fora de cena”?</button>
+                </h3>
+                <div id="resposta1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">É um encontro cultural pequeno, muitas vezes informal: um concerto numa sala de estar, uma leitura numa livraria, um cinema ao ar livre, uma oficina numa garagem. Damos-lhe o mesmo destaque que aos grandes palcos.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 2 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta2" aria-expanded="false" aria-controls="resposta2">Como submeto um pequeno evento? Tem custos?</button>
+                </h3>
+                <div id="resposta2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Divulgar no Fora de Cena é gratuito. Basta preencher o formulário na página de <a href="contact.html">Contacto</a> com o nome, a data, o local e uma breve descrição do evento.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 3 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta3" aria-expanded="false" aria-controls="resposta3">Como sei se um evento é grátis ou pago?</button>
+                </h3>
+                <div id="resposta3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Cada cartão mostra o preço. No <a href="catalogue.html">Catálogo</a> podes usar o filtro de preço para ver só eventos grátis ou só eventos pagos.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta4" aria-expanded="false" aria-controls="resposta4">Onde compro os bilhetes?</button>
+                </h3>
+                <div id="resposta4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">O Fora de Cena não vende bilhetes. A compra ou reserva é feita diretamente com o espaço ou com quem organiza o evento.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 5 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta5" aria-expanded="false" aria-controls="resposta5">Posso ver o que acontece num dia específico?</button>
+                </h3>
+                <div id="resposta5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Sim. No <a href="catalogue.html">Catálogo</a>, usa o calendário e clica no dia para veres os eventos dessa data.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 6 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta6" aria-expanded="false" aria-controls="resposta6">Os eventos são só no centro do Porto?</button>
+                </h3>
+                <div id="resposta6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Não. Procuramos programação em toda a cidade — da Foz a Campanhã, do Bonfim a Miragaia.</div>
+                </div>
+              </div>
+
+              <!-- Pergunta 7 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta7" aria-expanded="false" aria-controls="resposta7">Os espaços são acessíveis a pessoas com mobilidade reduzida?</button>
+                </h3>
+                <div id="resposta7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Depende do espaço, porque alguns encontros acontecem em casas, garagens ou escadarias. Confirma as condições de acesso com quem organiza antes de ires.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
       </section>
 
     </div>
