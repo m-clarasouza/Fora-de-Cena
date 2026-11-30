@@ -132,7 +132,7 @@
 .cartao-historia {
   height: 100%; /* os 3 cartões ficam com a mesma altura */
   padding: 1.5rem;
-  background-color: var(--cartao);
+  background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
 }
@@ -264,7 +264,7 @@
   height: 100%;
   padding: 1.5rem;
   text-align: center;
-  background-color: var(--cartao);
+  background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
