@@ -16,6 +16,7 @@
  --font-texto: "Archivo", system-ui, sans-serif; /*parágrafos, botões e formulários*/
  --raio: 16px;
  --sombra: 0 18px 40px -28px rgba(9, 19, 40, 0.55);
+ --card:#FFFFFF; /*outra opção de fundo*/
 }
 
 /*  TIPOGRAFIA & BASE GLOBAL*/
@@ -94,7 +95,7 @@ h1, h2, h3 {
  height: 36px;
  border-radius: 999px;
  border: 1px solid var(--linha);
- background-color: var(--cartao);
+ background-color: var(--card);
  color: var(--tinta);
  display: inline-flex;
  align-items: center;

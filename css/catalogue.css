@@ -1,3 +1,4 @@
+
 /* Etiqueta do topoem letra maiúscula */
 .etiqueta {
   font-family: var(--font-texto);
@@ -193,4 +194,122 @@
   background-color: var(--noite);
   color: var(--texto-claro);
   border-color: rgba(245, 238, 224, 0.28);
+=======
+/* Cabeçalho do catálogo e botões Cartões / Calendário */
+.catalogo-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.catalogo-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+.catalogo-accent {
+  font-style: italic;
+  color: var(--terracota);
+}
+
+.catalogo-subtitle {
+  color: var(--texto-suave);
+  max-width: 620px;
+}
+
+.view-btn {
+  border: 1px solid var(--linha);
+  background-color: var(--card);
+  color: var(--tinta);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+}
+
+.view-btn.active {
+  background-color: var(--noite);
+  color: var(--texto-claro);
+  border-color: var(--noite);
+}
+
+/* Painel de pesquisa e filtros */
+.filters-panel {
+  background-color: var(--card);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.search-input,
+.filter-select {
+  background-color: var(--papel);
+  border-color: var(--linha);
+  color: var(--noite);
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.filter-pill {
+  border: 1px solid var(--linha);
+  background-color: var(--papel);
+  color: var(--texto-suave);
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background-color: var(--noite);
+  color: var(--texto-claro);
+  border-color: var(--noite);
+}
+
+.filters-divider {
+  border-color: var(--linha) !important;
+}
+
+.results-count {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+/* Dark mode apenas para esta parte */
+[data-bs-theme="dark"] .catalogo-title {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .filters-panel {
+  background-color: rgba(245, 238, 224, 0.05);
+  border-color: rgba(245, 238, 224, 0.15);
+}
+
+[data-bs-theme="dark"] .search-input,
+[data-bs-theme="dark"] .filter-select,
+[data-bs-theme="dark"] .filter-pill {
+  background-color: rgba(9, 19, 40, 0.55);
+  color: var(--texto-claro);
+  border-color: rgba(245, 238, 224, 0.2);
+}
+
+[data-bs-theme="dark"] .filter-pill.active,
+[data-bs-theme="dark"] .view-btn.active {
+  background-color: var(--terracota) !important;
+  color: var(--texto-claro) !important;
+  border-color: var(--terracota) !important;
+
 }

@@ -66,7 +66,6 @@
   color: var(--terracota);
 }
 
-
 /* ---------- 1. TÍTULO DA PÁGINA ---------- */
 
 /* Menos espaço entre o título e a foto que vem logo a seguir */
@@ -96,7 +95,6 @@
     margin-left: 12%;
   }
 }
-
 
 /* ---------- 2. QUEM SOMOS ---------- */
 
@@ -129,13 +127,12 @@
   color: var(--texto-suave);
 }
 
-
 /* ---------- 3. HISTÓRIA ---------- */
 
 .cartao-historia {
   height: 100%; /* os 3 cartões ficam com a mesma altura */
   padding: 1.5rem;
-  background-color: var(--cartao);
+  background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
 }
@@ -161,7 +158,6 @@
   margin-bottom: 0;
 }
 
-
 /* ---------- 4. MISSÃO (faixa escura) ---------- */
 
 .missao {
@@ -185,7 +181,6 @@
     font-size: 2.2rem;
   }
 }
-
 
 /* ---------- 5. NÚMEROS ---------- */
 
@@ -238,7 +233,6 @@
   }
 }
 
-
 /* ---------- 6. VALORES ---------- */
 
 /* Linha fina por cima de cada valor */
@@ -264,14 +258,13 @@
   color: var(--texto-suave);
 }
 
-
 /* ---------- 7. EQUIPA ---------- */
 
 .cartao-equipa {
   height: 100%;
   padding: 1.5rem;
   text-align: center;
-  background-color: var(--cartao);
+  background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
@@ -296,7 +289,6 @@
   color: var(--texto-suave);
   margin-bottom: 0;
 }
-
 
 /* ---------- 8. CONVITE PARA CONTACTO ---------- */
 
@@ -345,7 +337,6 @@
   color: var(--texto-claro);
 }
 
-
 /* ---------- TEMA ESCURO ---------- */
 /* Quando o botão 🌙 muda o tema, os cartões ficam escuros
    para o texto claro continuar a ler-se bem. */
@@ -389,4 +380,37 @@
 [data-bs-theme="dark"] .missao {
   border-top: 1px solid rgba(245, 238, 224, 0.14);
   border-bottom: 1px solid rgba(245, 238, 224, 0.14);
+}
+
+/*PADRÃO DE AZULEJO*/
+
+.pattern-azulejo-losango {
+  background-color: #060e20;
+  background-image:
+    radial-gradient(#15357a 15%, transparent 16%),
+    radial-gradient(#15357a 15%, transparent 16%),
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      #0d1e44 48%,
+      #0d1e44 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      #0d1e44 48%,
+      #0d1e44 52%,
+      transparent 52%
+    );
+  background-size:
+    32px 32px,
+    32px 32px,
+    32px 32px,
+    32px 32px;
+  background-position:
+    0 0,
+    16px 16px,
+    0 0,
+    0 0;
 }
