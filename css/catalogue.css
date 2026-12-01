@@ -193,7 +193,8 @@
   background-color: var(--noite);
   color: var(--texto-claro);
   border-color: rgba(245, 238, 224, 0.28);
-=======
+}
+
 /* Cabeçalho do catálogo e botões Cartões / Calendário */
 .catalogo-kicker {
   font-size: 0.72rem;
@@ -278,7 +279,7 @@
 }
 
 .filters-divider {
-  border-color: var(--linha) !important;
+  border-color: var(--linha);
 }
 
 .results-count {
@@ -307,8 +308,8 @@
 
 [data-bs-theme="dark"] .filter-pill.active,
 [data-bs-theme="dark"] .view-btn.active {
-  background-color: var(--terracota) !important;
-  color: var(--texto-claro) !important;
-  border-color: var(--terracota) !important;
+  background-color: var(--terracota);
+  color: var(--texto-claro);
+  border-color: var(--terracota);
 
 }
