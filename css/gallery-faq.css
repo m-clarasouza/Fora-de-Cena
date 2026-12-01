@@ -1,0 +1,239 @@
+/* ============ GALERIA ============ */
+/* As cores, fontes, raio e sombra vêm das variáveis do css/style.css */
+
+
+/* ---------- 1. TÍTULO DA PÁGINA ---------- */
+
+.titulo-galeria {
+  padding-bottom: 2rem;
+}
+
+/* Texto pequeno em maiúsculas por cima do título */
+.etiqueta {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracota);
+  margin-bottom: 1rem;
+}
+
+.titulo-galeria h1 {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--noite);
+  margin-bottom: 1rem;
+}
+
+/* Itálico de destaque a terracota (guia de estilo) */
+.titulo-galeria h1 em {
+  color: var(--terracota);
+}
+
+.introducao {
+  font-size: 1.05rem;
+  color: var(--texto-suave);
+  max-width: 60ch; /* a linha não fica demasiado comprida (a frase tem ~55 letras) */
+}
+
+/* No computador o título fica maior */
+@media (min-width: 992px) {
+  .titulo-galeria h1 {
+    font-size: 3.5rem;
+  }
+}
+
+
+/* ---------- 2. CARROSSEL ---------- */
+
+/* Cantos arredondados e sombra; overflow: hidden corta as fotos nos cantos */
+.carrossel {
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+/* Todas as fotos ficam com a mesma proporção (16:9).
+   object-fit: cover enche o espaço sem deformar a foto (corta o que sobra).
+   Assim o carrossel não muda de altura entre fotos. */
+.foto-carrossel {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  height: auto;
+}
+
+/* No telemóvel a foto fica mais alta, para se ver melhor */
+@media (max-width: 767px) {
+  .foto-carrossel {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Legenda: encostada em baixo à esquerda, com um degradê escuro por trás
+   para o texto claro se ler bem sobre qualquer foto */
+.legenda-carrossel {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: left;
+  padding: 3rem 1.5rem 2.5rem;
+  background: linear-gradient(to top, rgba(9, 19, 40, 0.8), transparent);
+}
+
+.legenda-carrossel .etiqueta {
+  color: var(--texto-claro);
+  margin-bottom: 0.25rem;
+}
+
+.legenda-carrossel h2 {
+  color: var(--texto-claro);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+  .legenda-carrossel {
+    padding: 4rem 3rem 3rem;
+  }
+
+  .legenda-carrossel h2 {
+    font-size: 2.4rem;
+  }
+}
+
+
+/* ---------- 3. GRELHA DE FOTOS ---------- */
+
+.grelha-fotos {
+  margin-top: 1rem;
+}
+
+.foto-grelha {
+  margin: 0;
+}
+
+/* Todas as fotos da grelha com a mesma proporção (4:3) */
+.foto-grelha img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease;
+}
+
+/* Ao passar o rato, a foto sobe um pouco */
+.foto-grelha img:hover {
+  transform: translateY(-4px);
+}
+
+.foto-grelha figcaption {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-top: 0.5rem;
+}
+
+
+/* ---------- DARK MODE ---------- */
+
+[data-bs-theme="dark"] .titulo-galeria h1 {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .introducao,
+[data-bs-theme="dark"] .foto-grelha figcaption {
+  color: var(--linha);
+}
+
+
+/* ============ PERGUNTAS FREQUENTES (FAQ) ============ */
+
+/* Espaço entre a galeria e as FAQ */
+.faq {
+  padding-top: 4rem;
+}
+
+.faq h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--noite);
+  margin-bottom: 1rem;
+}
+
+/* Botão "Falar connosco": terracota e em forma de pill (igual ao da página Sobre) */
+.botao-principal {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background-color: var(--terracota);
+  color: var(--texto-claro);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.botao-principal:hover {
+  background-color: var(--tinta);
+  color: var(--texto-claro);
+}
+
+/* Accordion: o Bootstrap usa variáveis próprias (--bs-accordion-...).
+   Em vez de reescrever as regras dele, só trocamos essas variáveis
+   pelas cores do nosso guia de estilo. */
+.perguntas {
+  --bs-accordion-bg: var(--background-color, #FFFFFF); 
+  --bs-accordion-border-color: var(--linha);
+  --bs-accordion-border-radius: var(--raio);
+  --bs-accordion-inner-border-radius: var(--raio);
+  --bs-accordion-btn-color: var(--noite);
+  --bs-accordion-active-bg: var(--areia);
+  --bs-accordion-active-color: var(--tinta);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(220, 98, 52, 0.35); /* terracota transparente */
+}
+
+/* As perguntas usam a fonte de texto (Archivo), não a dos títulos */
+.perguntas .accordion-header {
+  font-family: var(--font-texto);
+  letter-spacing: 0;
+}
+
+.perguntas .accordion-button {
+  font-weight: 500;
+}
+
+.perguntas .accordion-body {
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+
+.perguntas .accordion-body a {
+  color: var(--azulejo);
+}
+
+@media (min-width: 992px) {
+  .faq h2 {
+    font-size: 3rem;
+  }
+}
+
+
+/* ---------- DARK MODE (FAQ) ---------- */
+
+[data-bs-theme="dark"] .faq h2 {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .perguntas {
+  --bs-accordion-bg: rgba(245, 238, 224, 0.06);
+  --bs-accordion-border-color: rgba(245, 238, 224, 0.15);
+  --bs-accordion-btn-color: var(--texto-claro);
+  --bs-accordion-active-bg: rgba(245, 238, 224, 0.12);
+  --bs-accordion-active-color: var(--terracota);
+}
+
+[data-bs-theme="dark"] .perguntas .accordion-body {
+  color: var(--linha);
+}
