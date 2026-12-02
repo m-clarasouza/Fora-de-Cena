@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fora de Cena — Porto</title>
+  <title>Catálogo — Fora de Cena Porto</title>
   <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <!-- Bootstrap-->
+  <!-- Bootstrap 5.3 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!--CSS geral (header e footer)-->
+  <!-- CSS geral (header, variáveis e footer) -->
   <link rel="stylesheet" href="css/style.css">
-  <!--CSS da sua página-->
+  <!-- CSS da página do catálogo -->
   <link rel="stylesheet" href="css/catalogue.css">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
-  <!--Header + menu sanduíche -->
+  <!-- Header + menu sanduíche -->
   <header class="navbar navbar-expand-lg border-bottom py-3 sticky-top site-header">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
 
       <!-- LOGO -->
       <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
-      <span>fora de <span class="logo-cena">cena</span></span>
-      <span class="logo-sub ms-1">PORTO</span>
+        <span>fora de <span class="logo-cena">cena</span></span>
+        <span class="logo-sub ms-1">PORTO</span>
       </a>
 
       <!-- Sanduíche mobile -->
@@ -50,7 +50,7 @@
           <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="contact.html">Contacto</a>
           </li>
-          <!--Botão Dark Mode-->
+          <!-- Botão Dark Mode -->
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <button id="toggleTheme" type="button" class="btn-theme-circle" aria-label="Alternar tema">
               🌙
@@ -62,16 +62,7 @@
     </div>
   </header>
 
-<!-- 1. TÍTULO DA PÁGINA (centrado e afastado da header com pt-5 mt-4) -->
-
-
-<!-- 2. SECÇÃO DOS CARTÕES (dentro de um container centrado) -->
-<section class="py-4">
-  <div class="container">
-    <!-- justify-content-center centra os cartões; g-3 reduz o espaço entre eles -->
-    <div class="row g-3 justify-content-center">
-
-  <!-- Preencha aqui com seu código -->
+  <!-- Conteúdo Principal -->
   <main id="catalogo" class="flex-grow-1 py-4 py-lg-5">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
 
@@ -95,13 +86,13 @@
 
       <!-- Painel de Pesquisa e Filtros -->
       <section class="filters-panel p-3 p-md-4 mb-4" aria-label="Pesquisa e filtros de eventos">
-        <!-- Pesquisa por texto  -->
+        <!-- Pesquisa por texto -->
         <div class="mb-3">
           <label for="searchInput" class="visually-hidden">Procurar por nome, espaço ou bairro</label>
           <input id="searchInput" type="search" class="form-control search-input" placeholder="Procurar por nome, espaço ou bairro...">
         </div>
 
-        <!-- Filtros de Categoria  -->
+        <!-- Filtros de Categoria -->
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <div id="categoryChips" class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           </div>
@@ -122,7 +113,7 @@
           </div>
         </div>
 
-        <!-- Linha inferior: ENTRADA (Todos / Grátis / Pagos) e ESCALA (Tudo / Destaques / Fora de cena) -->
+        <!-- Linha inferior: ENTRADA e ESCALA -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2 border-top filters-divider">
           <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="filter-label">ENTRADA</span>
@@ -141,11 +132,269 @@
       </section>
 
       <!-- Contador de resultados -->
-      <p id="resultsCount" class="results-count mb-3">0 eventos</p>
+      <p id="resultsCount" class="results-count mb-3">8 eventos</p>
 
       <!-- VISTA 1: Grelha de Cartões (#catalogList) -->
       <section id="cardsViewSection" aria-label="Lista de eventos em cartões">
-        <div id="catalogList" class="row g-4"></div>
+        <div id="catalogList" class="row g-4">
+
+          <!-- CARTÃO 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/exposicao-garagem.galeria.jpg" alt="Exposição Arquiteturas do Silêncio" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-destaque">Destaque</span>
+                  <span class="price-badge">22 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">EXPOSIÇÃO</p>
+                <h3 class="event-title mb-2">Arquiteturas do Silêncio</h3>
+                <p class="event-desc mb-3">Exposição sobre o vazio na arquitetura contemporânea, entre a fotografia e a maqueta.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>10:00 - 19:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Museu de Serralves · Lordelo do Ouro</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 2 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/leitura-livraria.inicio-catalogo.jpg" alt="Leituras ao fim da tarde" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="badge-custom badge-free">Grátis</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">LITERATURA</p>
+                <h3 class="event-title mb-2">Leituras ao fim da tarde: poesia em voz alta</h3>
+                <p class="event-desc mb-3">Microfone aberto para quem quiser ler um poema seu ou de outra pessoa.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>18:00 - 20:30</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Livraria Gato Vadio · Cedofeita</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 3 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Oficina de cianotipia" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">10 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">OFICINA</p>
+                <h3 class="event-title mb-2">Oficina de cianotipia</h3>
+                <p class="event-desc mb-3">Imprimir com o sol: fotografia azul à moda antiga. Materiais incluídos.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>18:00 - 20:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Garagem 47 · Bonfim</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/bailarico.galeria.jpg" alt="Bailarico" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">10 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">MÚSICA</p>
+                <h3 class="event-title mb-2">Quando a música chama, a cidade dança</h3>
+                <p class="event-desc mb-3">Do primeiro acorde ao último aplauso, vive o som e o movimento da Invicta.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>sexta-feira, 11 de dezembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>23:00 - 04:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Muxima Bar · Vila Nova de Gaia</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 5 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/cineclube.catalogo.jpg" alt="Cineclube" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">5 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">CINECLUBE</p>
+                <h3 class="event-title mb-2">Matinés do Cineclube</h3>
+                <p class="event-desc mb-3">O ponto de encontro de quem vive o cinema. Grandes filmes merecem boas conversas.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>10:00 - 19:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Batalha Centro de Cinema · Porto</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 6 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg" alt="Festa de Rua" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">11 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">TEATRO</p>
+                <h3 class="event-title mb-2">A magia acontece ao vivo</h3>
+                <p class="event-desc mb-3">O Tesouro do Natal é um musical para toda a família, onde se descobre que o maior tesouro de todos não pode ser encontrado num baú… mas sim no coração de cada um.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>18:00 - 20:30</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Teatro Sá da Bandeira · Porto</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 7 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/fado01.jpeg" alt="Fado" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">20 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">MÚSICA</p>
+                <h3 class="event-title mb-2">Fado é sentir</h3>
+                <p class="event-desc mb-3">Uma noite onde o tempo abranda e a emoção toma o palco.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>quarta-feira, 25 de novembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>18:00 - 20:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Casa da Guitarra · Porto</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- CARTÃO 8 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/christmas-shopping-in-porto-2026-hero.webp" alt="Mercado de Natal" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="badge-custom badge-free">Grátis</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">MERCADO DE NATAL</p>
+                <h3 class="event-title mb-2">Vem viver o Natal de perto</h3>
+                <p class="event-desc mb-3">Entre luzes, música e bancas cheias de criatividade, é um espaço para toda a família celebrar o Natal.</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>sexta-feira, 11 de dezembro</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>23:00 - 04:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Parque Basílio Teles · Matosinhos</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
       </section>
 
       <!-- VISTA 2: Calendário Mensal + Eventos do Dia (oculta até clicar em "Calendário") -->
@@ -197,284 +446,9 @@
           </div>
         </div>
       </section>
+
     </div>
   </main>
-
-<!-- CARTÃO 1 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/exposicao-garagem.galeria.jpg" alt="Exposição Arquiteturas do Silêncio" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-destaque">Destaque</span>
-              <span class="price-badge">22 €</span>
-            </div>
-          </div>
-          <!-- p-3 em vez de p-4 para compactar o interior -->
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">EXPOSIÇÃO</p>
-            <h3 class="event-title mb-2">Arquiteturas do Silêncio</h3>
-            <p class="event-desc mb-3">Exposição sobre o vazio na arquitetura contemporânea, entre a fotografia e a maqueta.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>10:00 - 19:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Museu de Serralves · Lordelo do Ouro</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 2 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/leitura-livraria.inicio-catalogo.jpg" alt="Leituras ao fim da tarde" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="badge-custom badge-free">Grátis</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">LITERATURA</p>
-            <h3 class="event-title mb-2">Leituras ao fim da tarde: poesia em voz alta</h3>
-            <p class="event-desc mb-3">Microfone aberto para quem quiser ler um poema seu ou de outra pessoa.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>18:00 - 20:30</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Livraria Gato Vadio · Cedofeita</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 3 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Oficina de cianotipia" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="price-badge">10 €</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">OFICINA</p>
-            <h3 class="event-title mb-2">Oficina de cianotipia</h3>
-            <p class="event-desc mb-3">Imprimir com o sol: fotografia azul à moda antiga. Materiais incluídos.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>18:00 - 20:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Garagem 47 · Bonfim</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 4 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/bailarico.galeria.jpg" alt="Bailarico" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="price-badge">10 €</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">MÚSICA</p>
-            <h3 class="event-title mb-2">Quando a música chama, a cidade dança</h3>
-            <p class="event-desc mb-3">Do primeiro acorde ao último aplauso, vive o som e o movimento da Invicta.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>sexta-feira, 11 de dezembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>23:00 - 04:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Muxima Bar · Vila Nova de Gaia</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-            <!-- CARTÃO 5 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/cineclube.catalogo.jpg" alt="Cineclube" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="price-badge">5 €</span>
-            </div>
-          </div>
-
-          <!-- p-3 em vez de p-4 para compactar o interior -->
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">CINECLUBE</p>
-            <h3 class="event-title mb-2">Matinés do Cineclube</h3>
-            <p class="event-desc mb-3">O ponto de encontro de quem vive o cinema. Grandes filmes merecem boas conversas.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>10:00 - 19:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Batalha Centro de Cinema · Porto</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 6 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg" alt="Festa de Rua" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="price-badge">11 €</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">TEATRO</p>
-            <h3 class="event-title mb-2">A magia acontece ao vivo</h3>
-            <p class="event-desc mb-3">O Tesouro do Natal é um musical para toda a família, onde se descobre que o maior tesouro de todos não pode ser encontrado num baú… mas sim no coração de cada um.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>18:00 - 20:30</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Teatro Sá da Bandeira · Porto</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 7 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/fado01.jpeg" alt="Fado" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="price-badge">20 €</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">MÚSICA</p>
-            <h3 class="event-title mb-2">Fado é sentir</h3>
-            <p class="event-desc mb-3">Uma noite onde o tempo abranda e a emoção toma o palco.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>quarta-feira, 25 de novembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>18:00 - 20:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Casa da Guitarra · Porto</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- CARTÃO 8 -->
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="card event-card h-100">
-          <div class="card-img-wrapper position-relative">
-            <img src="img/christmas-shopping-in-porto-2026-hero.webp" alt="Mercado de Natal" class="card-img-top">
-            <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
-              <span class="badge-custom badge-fora">Fora de cena</span>
-              <span class="badge-custom badge-free">Grátis</span>
-            </div>
-          </div>
-
-          <div class="card-body d-flex flex-column p-3">
-            <p class="event-category mb-1">MERCADO DE NATAL</p>
-            <h3 class="event-title mb-2">Vem viver o Natal de perto</h3>
-            <p class="event-desc mb-3">Entre luzes, música e bancas cheias de criatividade, é um espaço para toda a família celebrar o Natal.</p>
-
-            <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📅</span>
-                <span>sexta-feira, 11 de dezembro</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">🕒</span>
-                <span>23:00 - 04:00</span>
-              </div>
-              <div class="meta-item d-flex align-items-center gap-2">
-                <span class="meta-icon" aria-hidden="true">📍</span>
-                <span>Parque Basílio Teles · Matosinhos</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
 
   <!-- Footer -->
   <footer class="site-footer mt-auto">
@@ -486,7 +460,7 @@
           <div class="logo-marca footer-logo d-inline-flex align-items-baseline gap-2 mb-3">
             <span>fora de <span class="logo-cena">cena</span></span>
           </div>
-          <p class="footer-desc mb-0" style="max-width: 380px;">
+          <p class="footer-desc footer-desc-limit mb-0">
             A agenda cultural do Porto que dá o mesmo palco aos grandes espetáculos e aos pequenos encontros de bairro.
           </p>
         </div>
@@ -495,10 +469,10 @@
         <div class="col-6 col-md-4 col-lg-3">
           <h6 class="footer-heading mb-3">NAVEGAR</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="catalogo.html" class="footer-link">Catálogo de eventos</a></li>
-            <li><a href="sobre.html" class="footer-link">Sobre nós</a></li>
-            <li><a href="galeria-faq.html" class="footer-link">Galeria &amp; perguntas</a></li>
-            <li><a href="propor.html" class="footer-link">Propor um evento</a></li>
+            <li><a href="catalogue.html" class="footer-link">Catálogo de eventos</a></li>
+            <li><a href="about.html" class="footer-link">Sobre nós</a></li>
+            <li><a href="gallery-faq.html" class="footer-link">Galeria &amp; perguntas</a></li>
+            <li><a href="contact.html" class="footer-link">Propor um evento</a></li>
           </ul>
         </div>
 
@@ -523,8 +497,9 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
 
-  <!--Script do Dark / Light Mode -->
+  <!-- Script do Dark / Light Mode (remove este bloco se o js/script.js já controlar o #toggleTheme) -->
   <script>
     const htmlEl = document.documentElement;
     const btn = document.getElementById('toggleTheme');

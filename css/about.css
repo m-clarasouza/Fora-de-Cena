@@ -87,35 +87,22 @@
   .titulo-pagina h1 {
     font-size: 3.5rem;
   }
-
-  /* Empurra o título para dentro, para alinhar com o início da foto
-     (a foto ocupa 80% da coluna e está encostada à direita) */
-  .titulo-pagina .etiqueta,
-  .titulo-pagina h1 {
-    margin-left: 12%;
-  }
 }
 
 /* ---------- 2. QUEM SOMOS ---------- */
 
 /* Foto grande: ocupa a largura da coluna e tem cantos arredondados */
 .foto-principal {
-  width: 80%;
+  width: 100%;
   height: auto;
   border-radius: var(--raio); /* 16px, como pede o guia para cartões */
   object-fit: cover;
   box-shadow: var(--sombra);
 }
 
-/* No computador (foto e texto lado a lado): a foto encosta à direita
-   da sua coluna, para ficar perto do texto */
+/* No computador (foto e texto lado a lado): o texto desce e fica
+   centrado na vertical, à altura do meio da foto */
 @media (min-width: 992px) {
-  .foto-principal {
-    display: block;
-    margin-left: auto;
-  }
-
-  /* O texto fica centrado na vertical, à altura do meio da foto */
   .texto-quem-somos {
     align-self: center;
   }
