@@ -1,4 +1,6 @@
-/* Cabeçalho do catálogo e botões Cartões / Calendário */
+/* =========================================
+   CABEÇALHO DO CATÁLOGO E ALTERNADOR
+   ========================================= */
 .catalogo-kicker {
   font-family: var(--font-texto);
   font-size: 0.72rem;
@@ -42,7 +44,9 @@
   border-color: var(--noite);
 }
 
-/* Painel de pesquisa e filtros */
+/* =========================================
+   PAINEL DE PESQUISA E FILTROS
+   ========================================= */
 .filters-panel {
   background-color: var(--card);
   border: 1px solid var(--linha);
@@ -85,7 +89,7 @@
 }
 
 .filters-divider {
-  border-color: var(--linha) !important;
+  border-color: var(--linha);
 }
 
 .results-count {
@@ -94,7 +98,9 @@
   font-weight: 600;
 }
 
-/* Cartões de eventos */
+/* =========================================
+   CARTÕES DE EVENTOS
+   ========================================= */
 .event-card {
   background-color: var(--card);
   border: 1px solid var(--linha);
@@ -142,17 +148,14 @@
 
 .badge-destaque {
   background-color: var(--azulejo);
-  color: var(--texto-claro);
 }
 
 .badge-fora {
   background-color: var(--terracota);
-  color: var(--texto-claro);
 }
 
 .badge-free {
   background-color: var(--verde);
-  color: var(--texto-claro);
 }
 
 .price-badge {
@@ -206,7 +209,9 @@
   opacity: 0.8;
 }
 
-/* Vista de calendário e painel do dia */
+/* =========================================
+   VISTA DE CALENDÁRIO E PAINEL DO DIA
+   ========================================= */
 .calendar-card,
 .day-events-panel {
   background-color: var(--card);
@@ -305,7 +310,9 @@
   color: var(--texto-suave);
 }
 
-/* Modo escuro */
+/* =========================================
+   MODO ESCURO
+   ========================================= */
 [data-bs-theme="dark"] .catalogo-title,
 [data-bs-theme="dark"] .event-title,
 [data-bs-theme="dark"] .calendar-month,
@@ -324,7 +331,8 @@
 [data-bs-theme="dark"] .search-input,
 [data-bs-theme="dark"] .filter-select,
 [data-bs-theme="dark"] .filter-pill,
-[data-bs-theme="dark"] .cal-nav-btn {
+[data-bs-theme="dark"] .cal-nav-btn,
+[data-bs-theme="dark"] .view-btn {
   background-color: rgba(9, 19, 40, 0.65);
   color: var(--texto-claro);
   border-color: rgba(245, 238, 224, 0.2);
@@ -343,7 +351,7 @@
 
 [data-bs-theme="dark"] .filter-pill.active,
 [data-bs-theme="dark"] .view-btn.active {
-  background-color: var(--terracota) !important;
-  color: var(--texto-claro) !important;
-  border-color: var(--terracota) !important;
+  background-color: var(--terracota);
+  color: var(--texto-claro);
+  border-color: var(--terracota);
 }
