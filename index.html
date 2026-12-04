@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!--CSS da sua página-->
   <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -91,7 +92,7 @@
           <!-- Fotografia arredondada -->
           <div class="col-12 col-lg-5">
             <figure class="tema-media mb-0">
-              <img src="../img/leitura-livraria.inicio-catalogo.jpg" alt="Encontro cultural intimista numa livraria do Porto com público a ouvir leitura" class="tema-img img-fluid w-100">
+              <img src="../img/livraria.jpg" alt="Encontro cultural intimista numa livraria do Porto com público a ouvir leitura" class="tema-img img-fluid w-100">
             </figure>
           </div>
 
@@ -105,8 +106,6 @@
                 espaços da cidade com os encontros pequenos que raramente chegam às agendas —
                 concertos em casa, leituras em livrarias, cineclubes de bairro — e dá-lhes o mesmo destaque.
               </p>
-
-              <!-- JavaScript, ainda por fazer-->
               <div class="tema-stats pt-4">
                 <div class="row g-4">
 
@@ -138,218 +137,212 @@
       </div>
     </section>
 
+   <!-- SECÇÃO: TRÊS PARA NÃO PERDER -->
     <section class="events-section py-5" aria-labelledby="titulo-tres-para-nao-perder">
       <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
 
-        <!--cabeçalho da secção-->
-        <div class="mb-4 align-items-center d-flex justify-content-between">
-          <h2 id="titulo-tres-para-nao-perder" class="mb-0 section-title mb-0">Três para não perder</h2>
-          <a href="catalogue.html" class="see-all-link">Ver todos &nearr;</a>
+        <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <p class="section-kicker mb-1">DESTAQUES</p>
+            <h2 id="titulo-tres-para-nao-perder" class="section-title mb-0">Três para não perder</h2>
+          </div>
+          <a href="catalogue.html" class="ver-todos-link text-nowrap">Ver todos <span aria-hidden="true">↗</span></a>
         </div>
 
-        <!-- Cartões responsivos  -->
         <div class="row g-4">
-          
-          <!-- CARTÃO 1: Arquiteturas do Silêncio -->
-           <div class="col-md-6 col-12 col-lg-4">
-            <article class="h-100 card event-card">
-              <!-- Imagens Flutuantes -->
-               <div class="card-img-wrapper position-relative">
-                <img src="img/exposicao-garagem.galeria.jpg" alt="Exposição Arquiteturas do Silêncio" class="card-img-top">
-               <div class="card-badges position-absolute top-0 start-0 w-100 p-3 d-flex justify-content-between align-items-center">
-                  <span class="badge-custom badge-destaque">Destaque</span>
-                  <span class="price-badge">22 €</span>
-                </div>
-               </div>
 
-               <!-- Conteúdo do Cartão -->
-              <div class="card-body d-flex flex-column p-4">
-                <p class="event-category mb-2">EXPOSIÇÃO</p>
-                <h3 class="event-title mb-2">Arquiteturas do Silêncio</h3>
-                <p class="event-desc mb-4">Exposição sobre o vazio na arquitetura contemporânea, entre a fotografia e a maqueta.</p>
-
-                <!-- Dados fixos/dinâmicos -->
-                <div class="event-meta mt-auto d-flex flex-column gap-2 mb-4">
-                  <div class="meta-item d-flex align-items-center gap-2">
-                    <span class="meta-icon" aria-hidden="true">📅</span>
-                    <span>quarta-feira, 25 de novembro</span>
-                  </div>
-                  <div class="meta-item d-flex align-items-center gap-2">
-                    <span class="meta-icon" aria-hidden="true">🕒</span>
-                    <span>10:00 - 19:00</span>
-                  </div>
-                  <div class="meta-item d-flex align-items-center gap-2">
-                    <span class="meta-icon" aria-hidden="true">📍</span>
-                    <span>Museu de Serralves · Lordelo do Ouro</span>
-                  </div>
-                </div>
-                <a href="catalogue.html" class="event-link">Ver no calendário &rarr;</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- CARTÃO 2: Oficina de cianotipia -->
-          <div class="col-12 col-md-6 col-lg-4">
+          <!-- 1. Once Upon a Chapter -->
+          <div class="col-12 col-md-4">
             <article class="card event-card h-100">
               <div class="card-img-wrapper position-relative">
-                <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Oficina de cianotipia" class="card-img-top">
-                <div class="card-badges position-absolute top-0 start-0 w-100 p-3 d-flex justify-content-between align-items-center">
+                <img src="img/once1.jpeg" alt="Once Upon a Chapter — Encontro de Leitura" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
                   <span class="badge-custom badge-fora">Fora de cena</span>
-                  <span class="price-badge">10 €</span>
+                  <span class="badge-custom badge-free">Grátis</span>
                 </div>
               </div>
-
-              <div class="card-body d-flex flex-column p-4">
-                <p class="event-category mb-2">OFICINA</p>
-                <h3 class="event-title mb-2">Oficina de cianotipia</h3>
-                <p class="event-desc mb-4">Imprimir com o sol: fotografia azul à moda antiga. Materiais incluídos.</p>
-
-                <div class="event-meta mt-auto d-flex flex-column gap-2 mb-4">
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">CLUBE DE LEITURA</p>
+                <h3 class="event-title mb-2">Once Upon a Chapter — Encontro de Leitura</h3>
+                <p class="event-desc mb-2">Encontro do clube de leitura Once Upon a Chapter para falar de livros e partilhar leituras num ambiente descontraído no Porto.</p>
+                <p class="event-note mb-3">Gratuito · Paga-se apenas consumo no local</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">📅</span>
-                    <span>quarta-feira, 25 de novembro</span>
+                    <span>sábado, 19 de dezembro</span>
                   </div>
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">🕒</span>
-                    <span>18:00 - 20:00</span>
+                    <span>16:00 - 18:30</span>
                   </div>
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">📍</span>
-                    <span>Garagem 47 · Bonfim</span>
+                    <span>Alice in Brewland · Porto</span>
                   </div>
                 </div>
-                <a href="catalogue.html" class="event-link">Ver no calendário &rarr;</a>
+                <a href="catalogue.html" class="card-link">Ver no calendário →</a>
               </div>
             </article>
           </div>
 
-          <!-- CARTÃO 3: Leituras ao fim da tarde -->
-          <div class="col-12 col-md-6 col-lg-4">
+          <!-- 2. Roda & Baque: Encontro de Maracatu -->
+          <div class="col-12 col-md-4">
             <article class="card event-card h-100">
               <div class="card-img-wrapper position-relative">
-                <img src="img/leitura-livraria.inicio-catalogo.jpg" alt="Leituras ao fim da tarde" class="card-img-top">
-                <div class="card-badges position-absolute top-0 start-0 w-100 p-3 d-flex justify-content-between align-items-center">
-                <span class="badge-custom badge-fora">Fora de cena</span>
-                <span class="badge-custom badge-free">Grátis</span>
+                <img src="img/baqueflores.jpg" alt="Roda &amp; Baque: Encontro de Maracatu" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="badge-custom badge-free">Grátis</span>
                 </div>
               </div>
-
-              <div class="card-body d-flex flex-column p-4">
-                <p class="event-category mb-2">LITERATURA</p>
-                <h3 class="event-title mb-2">Leituras ao fim da tarde: poesia em voz alta</h3>
-                <p class="event-desc mb-4">Microfone aberto para quem quiser ler um poema seu ou de outra pessoa.</p>
-
-                <div class="event-meta mt-auto d-flex flex-column gap-2 mb-4">
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">MARACATU · DANÇA</p>
+                <h3 class="event-title mb-2">Roda &amp; Baque: Encontro de Maracatu</h3>
+                <p class="event-desc mb-2">Encontro semanal de percussão e movimento inspirado no Baque Flores do Porto e no maracatu de baque virado, aberto à troca coletiva e às raízes da cultura popular.</p>
+                <p class="event-note mb-3">Toda quarta-feira em dezembro · Cultura popular no Porto</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">📅</span>
-                    <span>quarta-feira, 25 de novembro</span>
+                    <span>quartas-feiras de dezembro (ex.: 9 de dezembro)</span>
                   </div>
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">🕒</span>
-                    <span>18:00 - 20:30</span>
+                    <span>19:30 - 21:30</span>
                   </div>
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">📍</span>
-                    <span>Livraria Gato Vadio · Cedofeita</span>
+                    <span>Bonfim · Porto</span>
                   </div>
                 </div>
-                <a href="catalogue.html" class="event-link">Ver no calendário &rarr;</a>
+                <a href="catalogue.html" class="card-link">Ver no calendário →</a>
+              </div>
             </article>
-           </div>
-        </div>
+          </div>
 
-      </div>
+          <!-- 3. Juntar as Mãos: Encontro de Sexta -->
+          <div class="col-12 col-md-4">
+            <article class="card event-card h-100">
+              <div class="card-img-wrapper position-relative">
+                <img src="img/bamu.jpg" alt="Juntar as Mãos: Encontro de Sexta" class="card-img-top">
+                <div class="card-badges position-absolute top-0 start-0 w-100 p-2 d-flex justify-content-between align-items-center">
+                  <span class="badge-custom badge-fora">Fora de cena</span>
+                  <span class="price-badge">5 €</span>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <p class="event-category mb-1">BAMU ZUNTA MON</p>
+                <h3 class="event-title mb-2">Juntar as Mãos: Encontro de Sexta</h3>
+                <p class="event-desc mb-2">Encontro de sexta-feira no espírito do Bamu Zunta Mon, espaço comunitário na Rua do Bonjardim dedicado a juntar as mãos em torno da música, dança, conversa e culturas africanas e afrodescendentes.</p>
+                <p class="event-note mb-3">Toda sexta-feira em dezembro · Rua do Bonjardim, 432</p>
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📅</span>
+                    <span>sextas-feiras de dezembro (ex.: 11 de dezembro)</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">🕒</span>
+                    <span>20:00 - 23:00</span>
+                  </div>
+                  <div class="meta-item d-flex align-items-center gap-2">
+                    <span class="meta-icon" aria-hidden="true">📍</span>
+                    <span>Bamu Zunta Mon · Bonjardim, Porto</span>
+                  </div>
+                </div>
+                <a href="catalogue.html" class="card-link">Ver no calendário →</a>
+              </div>
+            </article>
+          </div>
+
+        </div> <!-- fecha a row -->
+      </div> <!-- fecha o container -->
     </section>
-     </main>
 
-     <!--SECÇÃO EXPLORAR O SITE -->
+    <!-- SECÇÃO EXPLORAR O SITE -->
     <section class="explore-section py-5" aria-labelledby="titulo-explora">
-      <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
-        <p class="section-kicker mb-1">NAVEGAR</p>
-        <h2 id="titulo-explora" class="section-title mb-4">Explora o site</h2>
+  <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
+    <p class="section-kicker mb-1">NAVEGAR</p>
+    <h2 id="titulo-explora" class="section-title mb-4">Explora o site</h2>
 
-        <!-- Grelha responsiva -->
-        <div class="row g-3 g-md-4">
-
-          <!-- Card 1: Catálogo -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <a href="catalogue.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
-              <img src="img/fado01.jpeg" alt="Catálogo de eventos" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
-              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
-                <div class="d-flex justify-content-between align-items-baseline mb-1">
-                  <h3 class="explore-card-title mb-0">Catálogo</h3>
-                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
-                </div>
-                <p class="explore-card-text mb-0">Todos os eventos em cartões, ou escolhe um dia no calendário.</p>
-              </div>
-            </a>
+    <div class="row g-3 g-md-4">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <a href="catalogue.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+          <img src="img/fado01.jpeg" alt="Catálogo de eventos" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+          <div class="explore-card-overlay position-relative w-100 h-100 p-4 d-flex flex-column justify-content-end">
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+              <h3 class="explore-card-title mb-0">Catálogo</h3>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="explore-card-text mb-0">Todos os eventos em cartões, ou escolhe um dia no calendário.</p>
           </div>
-
-          <!-- Card 2: Sobre -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <a href="about.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
-              <img src="img/bastidores.sobre-inicio.jpg" alt="Sobre o Fora de Cena" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
-              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
-                <div class="d-flex justify-content-between align-items-baseline mb-1">
-                  <h3 class="explore-card-title mb-0">Sobre</h3>
-                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
-                </div>
-                <p class="explore-card-text mb-0">A nossa história, a missão e a equipa por trás do projeto.</p>
-              </div>
-            </a>
-          </div>
-
-          <!-- Card 3: Galeria & FAQ -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <a href="gallery-faq.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
-              <img src="img/festa-rua.catalogo.jpg" alt="Galeria e Perguntas Frequentes" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
-              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
-                <div class="d-flex justify-content-between align-items-baseline mb-1">
-                  <h3 class="explore-card-title mb-0">Galeria &amp; FAQ</h3>
-                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
-                </div>
-                <p class="explore-card-text mb-0">Fotografias de encontros e as respostas às perguntas mais comuns.</p>
-              </div>
-            </a>
-          </div>
-
-          <!-- Card 4: Contacto -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <a href="contact.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
-              <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Contacto" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
-              <div class="explore-card-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end">
-                <div class="d-flex justify-content-between align-items-baseline mb-1">
-                  <h3 class="explore-card-title mb-0">Contacto</h3>
-                  <span class="explore-arrow" aria-hidden="true">&nearr;</span>
-                </div>
-                <p class="explore-card-text mb-0">Propos um evento ou fala connosco. Divulgar é grátis.</p>
-              </div>
-            </a>
-          </div>
-        </div>
+        </a>
       </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <a href="about.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+          <img src="img/bastidores.sobre-inicio.jpg" alt="Sobre o Fora de Cena" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+          <div class="explore-card-overlay position-relative w-100 h-100 p-4 d-flex flex-column justify-content-end">
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+              <h3 class="explore-card-title mb-0">Sobre</h3>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="explore-card-text mb-0">A nossa história, a missão e a equipa por trás do projeto.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <a href="gallery-faq.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+          <img src="img/festa-rua.catalogo.jpg" alt="Galeria e Perguntas Frequentes" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+          <div class="explore-card-overlay position-relative w-100 h-100 p-4 d-flex flex-column justify-content-end">
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+              <h3 class="explore-card-title mb-0">Galeria &amp; FAQ</h3>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="explore-card-text mb-0">Fotografias dos encontros e as respostas às perguntas mais comuns.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <a href="contact.html" class="explore-card d-block position-relative rounded-4 overflow-hidden text-decoration-none">
+          <img src="img/oficina-azulejo.galeria-inicio.jpg" alt="Contacto" class="explore-card-img w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+          <div class="explore-card-overlay position-relative w-100 h-100 p-4 d-flex flex-column justify-content-end">
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+              <h3 class="explore-card-title mb-0">Contacto</h3>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="explore-card-text mb-0">Propõe um evento ou fala connosco. Divulgar é grátis.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
     </section>
-
-    <!-- BANNER PROPOR EVENTO (Fundo de Azulejo) -->
-   <section class="propor-section pattern-azulejo-losango py-3 py-md-4" aria-labelledby="titulo-propor">
-      <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
-        <div class="row">
-          <div class="col-12 col-lg-6">
-
-            <!-- Cartão retangular alinhado à esquerda -->
-            <div class="propor-box p-4">
-              <h2 id="titulo-propor" class="propor-title mb-2">Organizas um pequeno encontro? <span class="propor-accent">Dá-lhe palco.</span></h2>
-              <p class="propor-text mb-3">Concertos em casa, leituras, oficinas, cineclubes de bairro. Se é cultura e acontece no Porto, tem lugar aqui — e é grátis divulgar.</p>
-              <div>
-                <a href="contact.html" class="btn btn-propor-orange">
-                  Propor um evento
-                </a>
-              </div>
+  <!-- =================================================
+         SECÇÃO: BANNER PROPOR EVENTO (Caixa alinhada à esquerda)
+    ================================================== -->
+     <!-- SECÇÃO: BANNER PROPOR EVENTO -->
+  <section class="propor-section pattern-azulejo-losango py-3 py-md-4" aria-labelledby="titulo-propor">
+    <div class="container-fluid px-3 px-md-4 px-lg-5 py-2">
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <div class="propor-box p-4">
+            <h2 id="titulo-propor" class="propor-title mb-2">
+              Organizas um pequeno<br>encontro? <span class="propor-accent">Dá-lhe palco.</span>
+            </h2>
+            <p class="propor-text mb-3">
+              Concertos em casa, leituras, oficinas, cineclubes de bairro. Se é cultura e
+              acontece no Porto, tem lugar aqui — e é grátis divulgar.
+            </p>
+            <div>
+              <a href="contact.html" class="btn btn-propor-orange">Propor um evento</a>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
   <!-- footer -->
   <footer class="site-footer mt-auto">
