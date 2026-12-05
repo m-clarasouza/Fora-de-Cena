@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- CSS da sua página-->
   <link rel="stylesheet" href="css/contact.css">
+  <!-- Ícones do Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -63,62 +65,107 @@
   </header>
 
   <!-- SECÇÃO: CONTACTO -->
-<section class="row justify-content-center my-5 py-3" aria-labelledby="contactHeading">
-  <div class="col-12 col-md-8 col-lg-6">
-    <p class="etiqueta text-start mb-1">Contacto</p>
+   <main class="container py-5 px-4 px-md-5">
+    <div class="row align-items-center g-5 mx-lg-5">
+   <section class="row justify-content-center my-5 py-3" aria-labelledby="contactHeading">
+  <div class="col-lg-5 pe-lg-4">
+        <p class="text-danger text-uppercase fw-semibold small mb-3">Contacto</p>
 
-  <header class="text-center my-4">
-      <h1 class="text-start">Contacte-nos</h1>
-      <p class="text-body-secondary mb-0">
-        Tens dúvidas ou queres sugerir um evento independente no Porto? Envia-nos uma mensagem.
-      </p>
-    </header>
+        <h1 class="display-3 fw-normal mb-4">
+          Dá palco ao <em class="fst-italic">teu</em> encontro.
+        </h1>
 
-    <!-- Cartão do formulário (--cartao #F0FAF3 + borda --linha #D9D0BF + raio 16px) -->
-    <div id="contacto" class="card p-4 p-md-4">
-      <form id="contactForm" novalidate>
+        <p class="text-secondary mb-5">
+          Concerto em casa, leitura, oficina, exposição numa garagem? Envia-nos os detalhes.
+          Também gostamos de ouvir sugestões, críticas e propostas de parceria.
+        </p>
 
-        <!-- Campo Nome (#contactName) -->
-        <div class="mb-3">
-          <label for="contactName" class="form-label fw-medium">Nome</label>
-          <input type="text" class="form-control" id="contactName" name="nome" placeholder="O teu nome" required>
-          <div class="invalid-feedback">
-            Por favor, preenche o teu nome.
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-envelope text-dark fs-5" aria-hidden="true"></i>
+            <div>
+              <div class="text-uppercase text-muted fw-semibold small">Email</div>
+              <a href="mailto:ola@foradecena.pt" class="text-dark text-decoration-none">ola@foradecena.pt</a>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-instagram text-dark fs-5" aria-hidden="true"></i>
+            <div>
+              <div class="text-uppercase text-muted fw-semibold small">Instagram</div>
+              <a href="https://instagram.com/foradecena.porto" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none">@foradecena.porto</a>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-geo-alt text-dark fs-5" aria-hidden="true"></i>
+            <div>
+              <div class="text-uppercase text-muted fw-semibold small">Onde estamos</div>
+              <span class="text-dark">Porto, Portugal</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Campo Email (#contactEmail) -->
-        <div class="mb-3">
-          <label for="contactEmail" class="form-label fw-medium">Email</label>
-          <input type="email" class="form-control" id="contactEmail" name="email" placeholder="nome@exemplo.pt" required>
-          <div class="invalid-feedback">
-            Por favor, insere um endereço de email válido.
-          </div>
+      <!-- Coluna Direita: Formulário -->
+      <div class="col-lg-7">
+        <div class="card border rounded-4 shadow-sm p-4 p-sm-5 bg-white">
+          <form action="#" method="POST">
+            <input type="hidden" name="assunto" id="assuntoInput" value="Propor evento">
+
+            <!-- Assunto -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+              <span class="text-uppercase text-secondary fw-semibold small me-2">Assunto</span>
+              <button type="button" class="btn btn-dark btn-sm subject-btn" data-subject="Propor evento">Propor evento</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Parceria">Parceria</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Outro">Outro</button>
+            </div>
+
+            <!-- Nome e Email -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="nome" class="form-label text-uppercase text-secondary fw-semibold small">Nome</label>
+                <input type="text" class="form-control bg-light" id="nome" name="nome" required>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label text-uppercase text-secondary fw-semibold small">Email</label>
+                <input type="email" class="form-control bg-light" id="email" name="email" required>
+              </div>
+            </div>
+
+            <!-- Data e Local -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="dataEvento" class="form-label text-uppercase text-secondary fw-semibold small">Data do evento</label>
+                <input type="date" class="form-control bg-light" id="dataEvento" name="data_evento">
+              </div>
+              <div class="col-md-6">
+                <label for="local" class="form-label text-uppercase text-secondary fw-semibold small">Local / Bairro</label>
+                <input type="text" class="form-control bg-light" id="local" name="local" placeholder="ex.: Livraria X, Bonfim">
+              </div>
+            </div>
+
+            <!-- Mensagem -->
+            <div class="mb-4">
+              <label for="mensagem" class="form-label text-uppercase text-secondary fw-semibold small">Fala-nos do evento</label>
+              <textarea
+                class="form-control bg-light"
+                id="mensagem"
+                name="mensagem"
+                rows="5"
+                placeholder="O que é, a que horas, se é grátis ou pago, como se reserva..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Botão Enviar -->
+            <button type="submit" class="btn btn-danger rounded-pill px-4 py-2">Enviar mensagem</button>
+          </form>
         </div>
-
-        <!-- Campo Mensagem (#contactMessage) -->
-        <div class="mb-4">
-          <label for="contactMessage" class="form-label fw-medium">Mensagem</label>
-          <textarea class="form-control" id="contactMessage" name="mensagem" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
-          <div class="invalid-feedback">
-            Por favor, escreve uma mensagem antes de enviar.
-          </div>
-        </div>
-
-        <!-- Botão de envio (Terracota + pill 999px) -->
-        <div class="d-grid d-sm-flex justify-content-sm-end">
-          <button type="submit" class="btn btn-terracota rounded-pill px-4 py-2">
-            Enviar mensagem </button>
-        </div>
-
-        <!-- Parágrafo de feedback dinâmico (#formFeedback) -->
-        <p id="formFeedback" class="mt-3 mb-0 fw-medium" aria-live="polite"></p>
-
-      </form>
-    </div>
-
+      </div>
+    </main>
   </div>
-</section>
+  </section>
 
   <!-- Footer -->
   <footer class="site-footer mt-auto">
