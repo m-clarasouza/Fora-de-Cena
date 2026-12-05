@@ -25,6 +25,18 @@
   text-transform: uppercase;
   color: var(--areia);
 }
+.hero-section {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .hero-title {
   font-family: var(--font-titulos);
@@ -529,4 +541,124 @@ PADRÃO DE AZULEJO
 
 [data-bs-theme="dark"] .events-section .ver-todos-link {
   color: var(--terracota);
+}
+.hoje-kicker {
+  font-family: var(--font-texto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.hoje-title {
+  font-family: var(--font-titulos);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--noite);
+}
+
+.abrir-calendario-link {
+  font-family: var(--font-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azulejo);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.abrir-calendario-link:hover,
+.abrir-calendario-link:focus-visible {
+  color: var(--terracota);
+  border-bottom-color: var(--terracota);
+}
+
+.hoje-event-row {
+  display: grid;
+  grid-template-columns: 95px 1fr auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.hoje-event-row:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.hoje-time-start {
+  font-family: var(--font-titulos);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--noite);
+}
+
+.hoje-time-end {
+  font-family: var(--font-texto);
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-top: 0.25rem;
+}
+
+.hoje-event-title {
+  font-family: var(--font-titulos);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--noite);
+}
+
+.hoje-event-meta {
+  font-family: var(--font-texto);
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.hoje-event-desc {
+  font-family: var(--font-texto);
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+[data-bs-theme="dark"] .hoje-title,
+[data-bs-theme="dark"] .hoje-time-start,
+[data-bs-theme="dark"] .hoje-event-title {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .abrir-calendario-link {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .hoje-time-end,
+[data-bs-theme="dark"] .hoje-event-meta,
+[data-bs-theme="dark"] .hoje-event-desc {
+  color: var(--linha);
+}
+
+@media (max-width: 767.98px) {
+  .hoje-event-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+/* Estado normal: laranja */
+.events-section .card-link,
+.event-card .card-link {
+  color: #e05a2b;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Ao passar o rato por cima do link ou do cartão: terracota */
+.events-section .card-link:hover,
+.events-section .card-link:focus-visible,
+.events-section .event-card:hover .card-link,
+.event-card .card-link:hover,
+.event-card .card-link:focus-visible,
+.event-card:hover .card-link {
+  color: #8c2d19; /* tom terracota */
+  text-decoration: none;
 }

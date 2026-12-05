@@ -45,6 +45,14 @@
     return `${ano}-${String(mes0 + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
   }
 
+  function mesDoISO(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) {
+      return new Date(MES_BASE.getFullYear(), MES_BASE.getMonth(), 1);
+    }
+    const [a, m] = iso.split("-").map(Number);
+    return new Date(a, m - 1, 1);
+  }
+
   function calcularHoje() {
     const agora = new Date();
     if (agora.getFullYear() === 2026 && agora.getMonth() === 11) {
@@ -213,12 +221,12 @@
     ev(36, "O Tesouro do Natal", "Teatro", "TEATRO",
       "Peça de teatro infantil com música ao vivo, sobre a magia do Natal.",
       "2026-12-20", "11:30", "13:00", "Teatro Sá da Bandeira · Baixa", 11, "Destaque",
-      "img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg"),
+      "img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg")
   ];
 
   // Eventos semanais: 1 cartão na grelha + 1 entrada por dia no calendário
   function gerarRecorrenciasDezembro2026() {
-    const diasQuartas = ["2026-12-02", "2026-12-09", "2026-12-16", "2026-12-23", "2026-12-30"];
+    const diasQuintas = ["2026-12-03", "2026-12-10", "2026-12-17", "2026-12-24", "2026-12-31"];
     const diasSextas = ["2026-12-04", "2026-12-11", "2026-12-18", "2026-12-25"];
 
     const maracatu = {
@@ -252,9 +260,9 @@
     const cartaoMaracatu = {
       ...maracatu,
       id: 100,
-      notaExtra: "Toda quarta-feira em dezembro · Cultura popular no Porto",
-      dataISO: "2026-12-09",
-      dataTexto: "quartas-feiras de dezembro (ex.: 9 de dezembro)"
+      notaExtra: "Toda quinta-feira em dezembro · Cultura popular no Porto",
+      dataISO: "2026-12-10",
+      dataTexto: "quintas-feiras de dezembro (ex.: 10 de dezembro)"
     };
 
     const cartaoBamu = {
@@ -266,10 +274,10 @@
     };
 
     const calendario = [
-      ...diasQuartas.map((iso, i) => ({
+      ...diasQuintas.map((iso, i) => ({
         ...maracatu,
         id: 101 + i,
-        notaExtra: "Toda quarta-feira · Cultura popular no Porto",
+        notaExtra: "Toda quinta-feira · Cultura popular no Porto",
         dataISO: iso,
         dataTexto: formatarDataPt(iso)
       })),
@@ -288,6 +296,21 @@
   const recorrencias = gerarRecorrenciasDezembro2026();
   const EVENTOS_CARTOES = [...EVENTOS_BASE, ...recorrencias.cartoes];
   const EVENTOS_CALENDARIO = [...EVENTOS_BASE, ...recorrencias.calendario];
+
+  /* ---------- Peças de HTML partilhadas ---------- */
+
+  function badgeEscalaHTML(e) {
+    return e.escala === "Destaque"
+      ? `<span class="badge-custom badge-destaque">Destaque</span>`
+      : `<span class="badge-custom badge-fora">Fora de cena</span>`;
+  }
+
+  function badgePrecoHTML(e) {
+    const texto = formatarPreco(e.preco);
+    return e.preco === 0
+      ? `<span class="badge-custom badge-free">${texto}</span>`
+      : `<span class="price-badge">${texto}</span>`;
+  }
 
   /* ---------- Estado guardado ---------- */
 
@@ -324,7 +347,26 @@
     }
   }
 
-  /* ---------- Aplicação ---------- */
+  // Lê o dia pedido na URL: ?dia=2026-12-10  ou  #calendario?dia=2026-12-10
+  // "#calendario" sozinho abre o calendário no dia de hoje.
+  function lerDiaDaUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const diaQuery = params.get("dia");
+      if (diaQuery && /^\d{4}-\d{2}-\d{2}$/.test(diaQuery)) return diaQuery;
+
+      const hash = window.location.hash || "";
+      const match = hash.match(/dia=(\d{4}-\d{2}-\d{2})/);
+      if (match) return match[1];
+
+      if (hash.startsWith("#calendario")) return HOJE_ISO;
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* ---------- Página do catálogo ---------- */
 
   function iniciar() {
     const catalogList = document.getElementById("catalogList");
@@ -352,18 +394,22 @@
     const selectedDayList = document.getElementById("selectedDayList");
 
     const salvo = carregarEstado() || {};
+    const diaUrl = lerDiaDaUrl();
+    const diaInicial =
+      diaUrl || (/^\d{4}-\d{2}-\d{2}$/.test(salvo.diaSelecionado || "") ? salvo.diaSelecionado : HOJE_ISO);
 
     const estado = {
       pesquisa: typeof salvo.pesquisa === "string" ? salvo.pesquisa : "",
       categoria: CATEGORIAS.includes(salvo.categoria) ? salvo.categoria : "Todos",
       entrada: ENTRADAS.includes(salvo.entrada) ? salvo.entrada : "Todos",
       escala: ESCALAS.includes(salvo.escala) ? salvo.escala : "Tudo",
-      vista: salvo.vista === "calendario" ? "calendario" : "cartoes",
-      mesAtual:
-        Number.isInteger(salvo.ano) && Number.isInteger(salvo.mes0) && salvo.mes0 >= 0 && salvo.mes0 <= 11
+      vista: diaUrl || salvo.vista === "calendario" ? "calendario" : "cartoes",
+      mesAtual: diaUrl
+        ? mesDoISO(diaUrl)
+        : Number.isInteger(salvo.ano) && Number.isInteger(salvo.mes0) && salvo.mes0 >= 0 && salvo.mes0 <= 11
           ? new Date(salvo.ano, salvo.mes0, 1)
           : new Date(MES_BASE.getFullYear(), MES_BASE.getMonth(), 1),
-      diaSelecionado: /^\d{4}-\d{2}-\d{2}$/.test(salvo.diaSelecionado || "") ? salvo.diaSelecionado : HOJE_ISO
+      diaSelecionado: diaInicial
     };
 
     /* --- Vista --- */
@@ -379,6 +425,27 @@
       }
       if (cardsViewSection) cardsViewSection.classList.toggle("d-none", isCalendario);
       if (calendarViewSection) calendarViewSection.classList.toggle("d-none", !isCalendario);
+    }
+
+    function abrirCalendarioNoDia(dataISO, fazerScroll = true) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dataISO || "")) return;
+
+      estado.diaSelecionado = dataISO;
+      estado.mesAtual = mesDoISO(dataISO);
+      estado.vista = "calendario";
+
+      aplicarVista();
+      const filtradosCalendario = filtrarEventos(EVENTOS_CALENDARIO);
+      renderCalendario(filtradosCalendario);
+      renderEventosDoDia(filtradosCalendario);
+      guardarEstado(estado);
+
+      if (fazerScroll) {
+        const alvo = calendarViewSection || btnVistaCalendario;
+        if (alvo) {
+          alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     }
 
     function sincronizarControlosUI() {
@@ -438,21 +505,6 @@
       });
     }
 
-    /* --- Peças de HTML --- */
-
-    function badgeEscalaHTML(e) {
-      return e.escala === "Destaque"
-        ? `<span class="badge-custom badge-destaque">Destaque</span>`
-        : `<span class="badge-custom badge-fora">Fora de cena</span>`;
-    }
-
-    function badgePrecoHTML(e) {
-      const texto = formatarPreco(e.preco);
-      return e.preco === 0
-        ? `<span class="badge-custom badge-free">${texto}</span>`
-        : `<span class="price-badge">${texto}</span>`;
-    }
-
     /* --- Cartões --- */
 
     function renderCartoes(lista) {
@@ -485,7 +537,7 @@
                 <h3 class="event-title mb-2">${esc(e.titulo)}</h3>
                 <p class="event-desc mb-2">${esc(e.descricao)}</p>
                 ${e.notaExtra ? `<p class="event-note mb-3">${esc(e.notaExtra)}</p>` : ""}
-                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-2">
+                <div class="event-meta mt-auto d-flex flex-column gap-1 mb-3">
                   <div class="meta-item d-flex align-items-center gap-2">
                     <span class="meta-icon" aria-hidden="true">📅</span>
                     <span>${esc(e.dataTexto)}</span>
@@ -499,11 +551,19 @@
                     <span>${esc(e.local)}</span>
                   </div>
                 </div>
+                <a href="#calendario?dia=${esc(e.dataISO)}" class="card-link ver-no-calendario-link" data-open-date="${esc(e.dataISO)}">Ver no calendário &rarr;</a>
               </div>
             </article>
           </div>`
         )
         .join("");
+
+      catalogList.querySelectorAll("[data-open-date]").forEach((link) => {
+        link.addEventListener("click", (evClick) => {
+          evClick.preventDefault();
+          abrirCalendarioNoDia(link.dataset.openDate, true);
+        });
+      });
 
       // Se uma imagem não carregar, mostra um fundo neutro em vez de ícone partido
       catalogList.querySelectorAll("img.card-img-top").forEach((img) => {
@@ -729,10 +789,96 @@
     atualizarTudo();
   }
 
+  /* ---------- Página inicial ---------- */
+
+  function renderHoje() {
+    const todayList = document.getElementById("todayList");
+    if (!todayList) return;
+
+    const todayKicker = document.getElementById("todayKicker");
+    const tituloHoje = document.getElementById("titulo-hoje");
+    const todayCalendarLink = document.getElementById("todayCalendarLink");
+
+    // Se hoje não tem eventos, mostra o próximo dia que tenha
+    let diaISO = HOJE_ISO;
+    let eventos = EVENTOS_CALENDARIO.filter((e) => e.dataISO === HOJE_ISO);
+    let kicker = "HOJE";
+
+    if (!eventos.length) {
+      const datasFuturas = [...new Set(EVENTOS_CALENDARIO.filter((e) => e.dataISO > HOJE_ISO).map((e) => e.dataISO))].sort();
+      if (datasFuturas.length) {
+        diaISO = datasFuturas[0];
+        eventos = EVENTOS_CALENDARIO.filter((e) => e.dataISO === diaISO);
+        kicker = "PRÓXIMO DIA COM EVENTOS";
+      }
+    }
+
+    if (todayKicker) todayKicker.textContent = kicker;
+    if (tituloHoje) {
+      const titulo = formatarDataPt(diaISO);
+      tituloHoje.textContent = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+    }
+    if (todayCalendarLink) {
+      todayCalendarLink.setAttribute("href", `catalogue.html#calendario?dia=${diaISO}`);
+    }
+
+    if (!eventos.length) {
+      todayList.innerHTML = `<p class="today-empty mb-0">Sem eventos agendados por agora.</p>`;
+      return;
+    }
+
+    eventos = [...eventos].sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+
+    todayList.innerHTML = eventos
+      .map(
+        (e) => `
+        <article class="today-row">
+          <div>
+            <div class="today-time">${esc(e.horaInicio)}</div>
+            <div class="today-time-end">até ${esc(e.horaFim)}</div>
+          </div>
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span class="event-category">${esc(e.categoriaLabel)}</span>
+              ${badgeEscalaHTML(e)}
+            </div>
+            <h3 class="today-title mb-1">${esc(e.titulo)}</h3>
+            <p class="today-meta mb-2"><span aria-hidden="true">📍</span> ${esc(e.local)}</p>
+            <p class="today-desc mb-0">${esc(e.descricao)}</p>
+          </div>
+          <div class="today-price">${badgePrecoHTML(e)}</div>
+        </article>`
+      )
+      .join("");
+  }
+
+  function atualizarInicio() {
+    const elHoje = document.getElementById("statHoje");
+    const elProximos = document.getElementById("statProximos");
+    const elGratis = document.getElementById("statGratis");
+
+    if (elHoje) {
+      elHoje.textContent = String(EVENTOS_CALENDARIO.filter((e) => e.dataISO === HOJE_ISO).length);
+    }
+    if (elProximos) {
+      elProximos.textContent = String(EVENTOS_CALENDARIO.filter((e) => e.dataISO > HOJE_ISO).length);
+    }
+    if (elGratis) {
+      elGratis.textContent = String(EVENTOS_CARTOES.filter((e) => Number(e.preco) === 0).length);
+    }
+
+    renderHoje();
+  }
+
+  function arrancarTudo() {
+    iniciar();
+    atualizarInicio();
+  }
+
   // Funciona quer o script esteja no <head> quer no fim do <body>
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciar);
+    document.addEventListener("DOMContentLoaded", arrancarTudo);
   } else {
-    iniciar();
+    arrancarTudo();
   }
 })();

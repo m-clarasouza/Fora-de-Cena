@@ -493,3 +493,37 @@
   color: var(--texto-claro);
   border-color: var(--terracota);
 }
+
+.ver-no-calendario-link,
+.event-card .card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--terracota);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ver-no-calendario-link:hover,
+.ver-no-calendario-link:focus-visible,
+.event-card .card-link:hover,
+.event-card .card-link:focus-visible {
+  color: var(--tinta); 
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ver-no-calendario-link,
+.ver-no-calendario-link:hover,
+.ver-no-calendario-link:focus,
+.ver-no-calendario-link:focus-visible,
+.event-card .card-link,
+.event-card .card-link:hover,
+.event-card .card-link:focus,
+.event-card .card-link:focus-visible {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: none !important;
+}
