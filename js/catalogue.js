@@ -194,9 +194,9 @@
       "Encontro do clube de leitura Once Upon a Chapter para falar de livros e partilhar leituras num ambiente descontraído no Porto.",
       "2026-12-19", "16:00", "18:30", "Alice in Brewland · Porto", 0, "Fora de cena",
       "img/once1.jpeg", "Gratuito · Paga-se apenas consumo no local"),
-    ev(32, "Mercadinho de artesãos", "Festa & Rua", "FESTA E RUA",
-      "Cerâmica, livros e ilustração feitos na cidade.",
-      "2026-12-20", "10:00", "19:00", "Jardim de São Lázaro · Bonfim", 0, "Fora de cena",
+    ev(32, "Mercado de Natal de Serralves", "Festa & Rua", "FESTA E RUA",
+      "Um mercado pensado para valorizar o talento de criadores e produtores locais.",
+      "2026-12-08", "10:00", "19:00", "Museu de Serralves · Lordelo do Ouro", 0, "Destaque",
       "img/christmas-shopping-in-porto-2026-hero.webp"),
     ev(33, "Canto coral nos claustros", "Música", "MÚSICA",
       "Coro amador do bairro num dos espaços mais bonitos da cidade.",
@@ -209,7 +209,11 @@
     ev(35, "Improviso teatral", "Teatro", "TEATRO",
       "O público dá as ideias, os atores fazem o resto.",
       "2026-12-27", "21:30", "23:00", "Maus Hábitos · Baixa", 6, "Fora de cena",
-      "img/improviso.avif")
+      "img/improviso.avif"),
+    ev(36, "O Tesouro do Natal", "Teatro", "TEATRO",
+      "Peça de teatro infantil com música ao vivo, sobre a magia do Natal.",
+      "2026-12-20", "11:30", "13:00", "Teatro Sá da Bandeira · Baixa", 11, "Destaque",
+      "img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg"),
   ];
 
   // Eventos semanais: 1 cartão na grelha + 1 entrada por dia no calendário
@@ -219,8 +223,8 @@
 
     const maracatu = {
       titulo: "Roda & Baque: Encontro de Maracatu",
-      categoria: "Dança",
-      categoriaLabel: "MARACATU · DANÇA",
+      categoria: "Música",
+      categoriaLabel: "MARACATU · MÚSICA",
       descricao:
         "Encontro semanal de percussão e movimento inspirado no Baque Flores do Porto e no maracatu de baque virado, aberto à troca coletiva e às raízes da cultura popular.",
       horaInicio: "19:30",
