@@ -1,7 +1,7 @@
 /* Formulário de contacto */
 .btn-cta-terracota {
   background-color: #8D1626;
-  color: white !important;
+  color: var(--card) !important;
   border: none;
   border-radius: 999px;
   padding: 0.72rem 1.5rem;
@@ -16,7 +16,7 @@
 .btn.btn-cta-terracota:focus,
 .btn.btn-cta-terracota:active {
   background-color: #8D1626 !important; 
-  color: white !important;
+  color: var(--card) !important;
   border: none;
 }
 
@@ -27,7 +27,11 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--terracota);
+  color: #DC6234;
   margin-bottom: 1rem;
 }
 
+.contact-accent {
+  font-style: italic;
+  color: var(--terracota);
+}
