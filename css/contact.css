@@ -1,4 +1,15 @@
-/* Formulário de contacto */
+/* Etiqueta do destaque da seção em letra maiúscula */
+.etiqueta {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #DC6234;
+  margin-bottom: 1rem;
+}
+
+/* Estilo do botão Enviar do formulário de contacto */
 .btn-cta-terracota {
   background-color: #8D1626;
   color: var(--card) !important;
@@ -20,18 +31,20 @@
   border: none;
 }
 
-/* Etiqueta do topo em letra maiúscula */
-.etiqueta {
-  font-family: var(--font-texto);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #DC6234;
-  margin-bottom: 1rem;
-}
-
 .contact-accent {
   font-style: italic;
   color: var(--terracota);
 }
+
+/* Escurece o selecionador de data no dark mode */
+[data-bs-theme="dark"] input[type="date"].form-control {
+  color: #212529;
+  color-scheme: light;
+}
+
+[data-bs-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.85;
+  cursor: pointer;
+}
+
