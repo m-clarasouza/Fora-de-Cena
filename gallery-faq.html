@@ -1,355 +1,670 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-PT">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fora de Cena — Porto</title>
-  <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <!-- Bootstrap-->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- CSS geral (header e footer) -->
-  <link rel="stylesheet" href="css/style.css">
-  <!--CSS da sua página-->
-  <link rel="stylesheet" href="css/gallery-faq.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fora de Cena — Porto</title>
+    <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- CSS geral (header e footer) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!--CSS da sua página-->
+    <link rel="stylesheet" href="css/gallery-faq.css" />
+  </head>
 
-<body class="d-flex flex-column min-vh-100">
+  <body class="d-flex flex-column min-vh-100">
+    <!--Header + menu sanduíche -->
+    <header
+      class="navbar navbar-expand-lg border-bottom py-3 sticky-top site-header"
+    >
+      <div class="container-fluid px-3 px-md-4 px-lg-5">
+        <!-- LOGO -->
+        <a
+          href="index.html"
+          class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0"
+        >
+          <span>fora de <span class="logo-cena">cena</span></span>
+          <span class="logo-sub ms-1">PORTO</span>
+        </a>
 
-  <!--Header + menu sanduíche -->
-  <header class="navbar navbar-expand-lg border-bottom py-3 sticky-top site-header">
-    <div class="container-fluid px-3 px-md-4 px-lg-5">
+        <!-- Sanduíche mobile -->
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuSanduiche"
+          aria-controls="menuSanduiche"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-      <!-- LOGO -->
-      <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
-      <span>fora de <span class="logo-cena">cena</span></span>
-      <span class="logo-sub ms-1">PORTO</span>
-      </a>
+        <!-- Links de navegação + botão dark mode -->
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="menuSanduiche"
+        >
+          <ul
+            class="navbar-nav list-unstyled align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0"
+          >
+            <li class="nav-item">
+              <a class="nav-link nav-custom text-nowrap" href="index.html"
+                >Início</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-custom text-nowrap" href="catalogue.html"
+                >Catálogo</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-custom text-nowrap" href="about.html"
+                >Sobre</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link nav-custom text-nowrap nav-pill active"
+                href="gallery-faq.html"
+                >Galeria &amp; FAQ</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-custom text-nowrap" href="contact.html"
+                >Contacto</a
+              >
+            </li>
+            <!--Botão Dark Mode-->
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button
+                id="toggleTheme"
+                type="button"
+                class="btn-theme-circle"
+                aria-label="Alternar tema"
+              >
+                🌙
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
 
-      <!-- Sanduíche mobile -->
-      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuSanduiche"
-              aria-controls="menuSanduiche" aria-expanded="false" aria-label="Abrir menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <main class="flex-grow-1 py-5">
+      <div class="container-fluid px-3 px-md-4 px-lg-5">
+        <!-- 1. TÍTULO: etiqueta "Galeria", o h1 da página e uma frase de introdução -->
+        <section id="titulo-galeria" class="titulo-galeria">
+          <p class="etiqueta">Galeria</p>
+          <h1>A cidade <em>em cena</em></h1>
+          <p class="introducao">
+            Momentos dos encontros que passaram pela nossa agenda.
+          </p>
+        </section>
 
-      <!-- Links de navegação + botão dark mode -->
-      <div class="collapse navbar-collapse justify-content-end" id="menuSanduiche">
-        <ul class="navbar-nav list-unstyled align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0">
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap" href="index.html">Início</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap" href="catalogue.html">Catálogo</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap" href="about.html">Sobre</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap nav-pill active" href="gallery-faq.html">Galeria &amp; FAQ</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap" href="contact.html">Contacto</a>
-          </li>
-          <!--Botão Dark Mode-->
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <button id="toggleTheme" type="button" class="btn-theme-circle" aria-label="Alternar tema">
-              🌙
+        <!-- 2. GALERIA: um carrossel com 4 fotos em destaque e, por baixo, a grelha com todas as fotos -->
+        <section
+          id="galeria"
+          class="galeria"
+          aria-label="Galeria de fotografias"
+        >
+          <!-- Carrossel do Bootstrap: data-bs-ride="carousel" faz as fotos passarem sozinhas e carousel-fade troca-as a desvanecer -->
+          <div
+            id="galeriaCarousel"
+            class="carousel slide carousel-fade carrossel mb-4"
+            data-bs-ride="carousel"
+            data-bs-interval="3000"
+          >
+            <!-- Tracinhos: cada um salta para a foto indicada em data-bs-slide-to (0 = primeira) -->
+            <div class="carousel-indicators">
+              <button
+                type="button"
+                data-bs-target="#galeriaCarousel"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Fotografia 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#galeriaCarousel"
+                data-bs-slide-to="1"
+                aria-label="Fotografia 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#galeriaCarousel"
+                data-bs-slide-to="2"
+                aria-label="Fotografia 3"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#galeriaCarousel"
+                data-bs-slide-to="3"
+                aria-label="Fotografia 4"
+              ></button>
+            </div>
+
+            <div class="carousel-inner">
+              <!-- Fotografia 1: Festa de rua -->
+              <!-- active marca a foto que aparece primeiro. Só uma pode ter esta classe -->
+              <div class="carousel-item active">
+                <!-- d-block w-100: a foto ocupa a largura toda do carrossel. A altura vem do aspect-ratio no CSS -->
+                <img
+                  src="img/festa-rua.catalogo.jpg"
+                  width="1280"
+                  height="960"
+                  class="d-block w-100 foto-carrossel"
+                  alt="Vizinhos à mesa numa rua enfeitada com bandeirinhas, ao som de um acordeão"
+                />
+                <!-- Legenda por cima da foto: etiqueta com o sítio e h2 com o nome do evento -->
+                <div class="carousel-caption legenda-carrossel">
+                  <p class="etiqueta">Bonfim</p>
+                  <h2>Festa de rua de São Victor</h2>
+                </div>
+              </div>
+
+              <!-- Fotografia 2: Sessões acústicas na cave -->
+              <div class="carousel-item">
+                <img
+                  src="img/cave.jpg"
+                  width="900"
+                  height="563"
+                  class="d-block w-100 foto-carrossel"
+                  alt="Dois cantores e dois guitarristas atuam numa cave de pedra com arcos e pipas de vinho, perante o público sentado a uma mesa com copos de vinho"
+                />
+                <div class="carousel-caption legenda-carrossel">
+                  <p class="etiqueta">Baixa do Porto</p>
+                  <h2>Sessões Acústicas na Cave</h2>
+                </div>
+              </div>
+
+              <!-- Fotografia 3: Cinema ao ar livre -->
+              <div class="carousel-item">
+                <img
+                  src="img/cineclube.catalogo.jpg"
+                  width="2500"
+                  height="1667"
+                  class="d-block w-100 foto-carrossel"
+                  alt="Multidão assiste ao ar livre, ao anoitecer, a um filme a preto e branco projetado num ecrã gigante numa praça"
+                />
+                <div class="carousel-caption legenda-carrossel">
+                  <p class="etiqueta">Porto</p>
+                  <h2>Cinema ao ar livre</h2>
+                </div>
+              </div>
+
+              <!-- Fotografia 4: Leituras na livraria -->
+              <div class="carousel-item">
+                <img
+                  src="img/leitura-livraria.inicio-catalogo.jpg"
+                  width="1024"
+                  height="1280"
+                  class="d-block w-100 foto-carrossel"
+                  alt="Mulher lê em voz alta para o público, entre estantes de livros"
+                />
+                <div class="carousel-caption legenda-carrossel">
+                  <p class="etiqueta">Livraria Gato Vadio</p>
+                  <h2>Leituras ao fim da tarde</h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- Setas: data-bs-slide="prev" e "next" mudam para a foto anterior ou seguinte -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#galeriaCarousel"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <!-- Texto escondido no ecrã, mas lido pelo leitor de ecrã ("Anterior"/"Seguinte") -->
+              <span class="visually-hidden">Anterior</span>
             </button>
-          </li>
-        </ul>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#galeriaCarousel"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Seguinte</span>
+            </button>
+          </div>
+
+          <!-- Grelha: a "row" põe as fotos lado a lado. col-6 = 2 por linha no telemóvel, col-md-4 = 3 por linha a partir do tablet -->
+          <ul class="row g-3 list-unstyled lista-limpa grelha-fotos">
+            <li class="col-6 col-md-4">
+              <!-- figure + figcaption ligam a foto à sua legenda. loading="lazy" só carrega a foto quando chega perto do ecrã -->
+              <figure class="foto-grelha">
+                <img
+                  src="img/fado.catalogo.webp"
+                  width="1199"
+                  height="799"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Fadista canta ao microfone entre um guitarrista de guitarra portuguesa e um de viola, num palco com luz quente"
+                />
+                <figcaption>Noite de fado</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/festa-rua.catalogo.jpg"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Vizinhos à mesa numa rua enfeitada com bandeirinhas, ao som de um acordeão"
+                />
+                <figcaption>Festa de rua de São Victor</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/cineclube.catalogo.jpg"
+                  width="2500"
+                  height="1667"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Multidão assiste ao ar livre, ao anoitecer, a um filme a preto e branco projetado num ecrã gigante numa praça"
+                />
+                <figcaption>Cinema ao ar livre</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/livraria.jpg"
+                  width="2336"
+                  height="1752"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Mulher lê em voz alta para o público, entre estantes de livros"
+                />
+                <figcaption>Leituras ao fim da tarde</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/exposicao-garagem.galeria.jpg"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Visitantes conversam numa exposição de arte montada numa garagem"
+                />
+                <figcaption>Bairro Adentro</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/bailarico.galeria.jpg"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Pares dançam no salão de uma associação do Porto"
+                />
+                <figcaption>Bailarico popular</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/oficina-azulejo.galeria-inicio.jpg"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Mão pinta um azulejo azul e branco com um pincel"
+                />
+                <figcaption>Oficina de azulejo</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/bastidores.sobre-inicio.jpg"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Atores em silhueta junto à cortina vermelha de um teatro"
+                />
+                <figcaption>Bastidores</figcaption>
+              </figure>
+            </li>
+            <li class="col-6 col-md-4">
+              <figure class="foto-grelha">
+                <img
+                  src="img/christmas-shopping-in-porto-2026-hero.webp"
+                  width="750"
+                  height="419"
+                  loading="lazy"
+                  class="img-fluid"
+                  alt="Pessoas passeiam à noite entre barracas de madeira enfeitadas com luzes de Natal, numa rua com uma árvore iluminada ao fundo"
+                />
+                <figcaption>Mercado de Natal de Serralves</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 3. PERGUNTAS FREQUENTES: no computador, o texto e o botão do Contacto ficam à esquerda (col-lg-5) e as perguntas à direita (col-lg-7). No telemóvel ficam um por baixo do outro -->
+        <section id="faq" class="faq">
+          <div class="row g-4 g-lg-5">
+            <div class="col-12 col-lg-5">
+              <p class="etiqueta">Perguntas frequentes</p>
+              <h2>Dúvidas?</h2>
+              <p class="introducao">
+                Se não encontrares aqui a resposta, escreve-nos.
+              </p>
+              <!-- Mesmo botão "pill" da página Sobre, para quem não encontrou a resposta -->
+              <a href="contact.html" class="botao-principal">Falar connosco</a>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <!-- Accordion do Bootstrap: cada pergunta abre a resposta com o id indicado em data-bs-target. O data-bs-parent fecha a que estava aberta, para só haver uma de cada vez -->
+              <div class="accordion perguntas" id="faqAccordion">
+                <!-- Pergunta 1 -->
+                <div class="accordion-item">
+                  <!-- Cada pergunta é um h3, por isso usa a Fraunces dos títulos -->
+                  <h3 class="accordion-header">
+                    <!-- A 1.ª pergunta já vem aberta: o botão não tem collapsed e a resposta tem show -->
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta1"
+                      aria-expanded="true"
+                      aria-controls="resposta1"
+                    >
+                      O que é um evento “fora de cena”?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta1"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      É um encontro cultural pequeno, muitas vezes informal: um
+                      concerto numa sala de estar, uma leitura numa livraria, um
+                      cinema ao ar livre, uma oficina numa garagem. Damos-lhe o
+                      mesmo destaque que aos grandes palcos.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta2"
+                      aria-expanded="false"
+                      aria-controls="resposta2"
+                    >
+                      Como submeto um pequeno evento? Tem custos?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Divulgar no Fora de Cena é gratuito. Basta preencher o
+                      formulário na página de
+                      <a href="contact.html">Contacto</a> com o nome, a data, o
+                      local e uma breve descrição do evento.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta3"
+                      aria-expanded="false"
+                      aria-controls="resposta3"
+                    >
+                      Como sei se um evento é grátis ou pago?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta3"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Cada cartão mostra o preço. No
+                      <a href="catalogue.html">Catálogo</a> podes usar o filtro
+                      de preço para ver só eventos grátis ou só eventos pagos.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta4"
+                      aria-expanded="false"
+                      aria-controls="resposta4"
+                    >
+                      Onde compro os bilhetes?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta4"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      O Fora de Cena não vende bilhetes. A compra ou reserva é
+                      feita diretamente com o espaço ou com quem organiza o
+                      evento.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 5 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta5"
+                      aria-expanded="false"
+                      aria-controls="resposta5"
+                    >
+                      Posso ver o que acontece num dia específico?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta5"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Sim. No <a href="catalogue.html">Catálogo</a>, usa o
+                      calendário e clica no dia para veres os eventos dessa
+                      data.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 6 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta6"
+                      aria-expanded="false"
+                      aria-controls="resposta6"
+                    >
+                      Os eventos são só no centro do Porto?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta6"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Não. Procuramos programação em toda a cidade — da Foz a
+                      Campanhã, do Bonfim a Miragaia.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pergunta 7 -->
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#resposta7"
+                      aria-expanded="false"
+                      aria-controls="resposta7"
+                    >
+                      Os espaços são acessíveis a pessoas com mobilidade
+                      reduzida?
+                    </button>
+                  </h3>
+                  <div
+                    id="resposta7"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Depende do espaço, porque alguns encontros acontecem em
+                      casas, garagens ou escadarias. Confirma as condições de
+                      acesso com quem organiza antes de ires.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-auto">
+      <div class="container-fluid px-3 px-md-4 px-lg-5 pt-5 pb-4">
+        <div class="row gy-4 justify-content-between">
+          <!-- Coluna 1: Marca e descrição -->
+          <div class="col-12 col-lg-5">
+            <div
+              class="logo-marca footer-logo d-inline-flex align-items-baseline gap-2 mb-3"
+            >
+              <span>fora de <span class="logo-cena">cena</span></span>
+            </div>
+            <p class="footer-desc mb-0" style="max-width: 380px">
+              A agenda cultural do Porto que dá o mesmo palco aos grandes
+              espetáculos e aos pequenos encontros de bairro.
+            </p>
+          </div>
+
+          <!-- Coluna 2: Navegar -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <h6 class="footer-heading mb-3">NAVEGAR</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li>
+                <a href="catalogo.html" class="footer-link"
+                  >Catálogo de eventos</a
+                >
+              </li>
+              <li><a href="sobre.html" class="footer-link">Sobre nós</a></li>
+              <li>
+                <a href="galeria-faq.html" class="footer-link"
+                  >Galeria &amp; perguntas</a
+                >
+              </li>
+              <li>
+                <a href="propor.html" class="footer-link">Propor um evento</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Contacto -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <h6 class="footer-heading mb-3">CONTACTO</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li>
+                <a href="mailto:ola@foradecena.pt" class="footer-link"
+                  >ola@foradecena.pt</a
+                >
+              </li>
+              <li class="footer-text-muted">Porto, Portugal</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-    </div>
-  </header>
-
-
-  <main class="flex-grow-1 py-5">
-    <div class="container-fluid px-3 px-md-4 px-lg-5">
-
-      <!-- 1. TÍTULO DA PÁGINA (o único h1 da página) -->
-      <section id="titulo-galeria" class="titulo-galeria">
-        <p class="etiqueta">Galeria</p>
-        <h1>A cidade <em>em cena</em></h1>
-        <p class="introducao">Momentos dos encontros que passaram pela nossa agenda.</p>
-      </section>
-
-      <!-- 2. GALERIA -->
-      <section id="galeria" class="galeria" aria-label="Galeria de fotografias">
-
-        <!-- COMPONENTE BOOTSTRAP: Carousel (os atributos data-bs-... ligam os botões às fotos) -->
-        <div id="galeriaCarousel" class="carousel slide carousel-fade carrossel mb-4">
-
-          <!-- Tracinhos que indicam a fotografia atual -->
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Fotografia 1"></button>
-            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="1" aria-label="Fotografia 2"></button>
-            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="2" aria-label="Fotografia 3"></button>
-            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="3" aria-label="Fotografia 4"></button>
-          </div>
-
-          <div class="carousel-inner">
-
-            <!-- Fotografia 1 -->
-            <div class="carousel-item active">
-              <img src="img/fado01.jpeg" width="960" height="640" class="d-block w-100 foto-carrossel" alt="Fadista de vestido vermelho canta num pátio iluminado por grinaldas de luzes, acompanhada por dois guitarristas">
-              <div class="carousel-caption legenda-carrossel">
-                <p class="etiqueta">Escadas do Codeçal, Ribeira</p>
-                <h2>Fado à porta</h2>
-              </div>
-            </div>
-
-            <!-- Fotografia 2 -->
-            <div class="carousel-item">
-              <img src="img/festa-rua.catalogo.jpg" width="1280" height="960" class="d-block w-100 foto-carrossel" alt="Vizinhos à mesa numa rua enfeitada com bandeirinhas, ao som de um acordeão">
-              <div class="carousel-caption legenda-carrossel">
-                <p class="etiqueta">Bonfim</p>
-                <h2>Festa de rua de São Victor</h2>
-              </div>
-            </div>
-
-            <!-- Fotografia 3 -->
-            <div class="carousel-item">
-              <img src="img/cineclube.catalogo.jpg" width="2500" height="1667" class="d-block w-100 foto-carrossel" alt="Multidão assiste ao ar livre, ao anoitecer, a um filme a preto e branco projetado num ecrã gigante numa praça">
-              <div class="carousel-caption legenda-carrossel">
-                <p class="etiqueta">Porto</p>
-                <h2>Cinema ao ar livre</h2>
-              </div>
-            </div>
-
-            <!-- Fotografia 4 -->
-            <div class="carousel-item">
-              <img src="img/leitura-livraria.inicio-catalogo.jpg" width="1024" height="1280" class="d-block w-100 foto-carrossel" alt="Mulher lê em voz alta para o público, entre estantes de livros">
-              <div class="carousel-caption legenda-carrossel">
-                <p class="etiqueta">Livraria Gato Vadio</p>
-                <h2>Leituras ao fim da tarde</h2>
-              </div>
-            </div>
-          </div>
-
-          <!-- Setas anterior e seguinte -->
-          <button class="carousel-control-prev" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Anterior</span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Seguinte</span>
-          </button>
-        </div>
-
-        <!-- Grelha: 2 fotos por linha no telemóvel, -->
-        <ul class="row g-3 list-unstyled lista-limpa grelha-fotos">
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/fado.catalogo.webp" width="1199" height="799" loading="lazy" class="img-fluid" alt="Fadista canta ao microfone entre um guitarrista de guitarra portuguesa e um de viola, num palco com luz quente">
-              <figcaption>Noite de fado</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/festa-rua.catalogo.jpg" width="1280" height="960" loading="lazy" class="img-fluid" alt="Vizinhos à mesa numa rua enfeitada com bandeirinhas, ao som de um acordeão">
-              <figcaption>Festa de rua de São Victor</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/cineclube.catalogo.jpg" width="2500" height="1667" loading="lazy" class="img-fluid" alt="Multidão assiste ao ar livre, ao anoitecer, a um filme a preto e branco projetado num ecrã gigante numa praça">
-              <figcaption>Cinema ao ar livre</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/leitura-livraria.inicio-catalogo.jpg" width="1024" height="1280" loading="lazy" class="img-fluid" alt="Mulher lê em voz alta para o público, entre estantes de livros">
-              <figcaption>Leituras ao fim da tarde</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/exposicao-garagem.galeria.jpg" width="1280" height="960" loading="lazy" class="img-fluid" alt="Visitantes conversam numa exposição de arte montada numa garagem">
-              <figcaption>Bairro Adentro</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/bailarico.galeria.jpg" width="1280" height="960" loading="lazy" class="img-fluid" alt="Pares dançam no salão de uma associação do Porto">
-              <figcaption>Bailarico popular</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/oficina-azulejo.galeria-inicio.jpg" width="1280" height="960" loading="lazy" class="img-fluid" alt="Mão pinta um azulejo azul e branco com um pincel">
-              <figcaption>Oficina de azulejo</figcaption>
-            </figure>
-          </li>
-          <li class="col-6 col-md-4">
-            <figure class="foto-grelha">
-              <img src="img/bastidores.sobre-inicio.jpg" width="1280" height="960" loading="lazy" class="img-fluid" alt="Atores em silhueta junto à cortina vermelha de um teatro">
-              <figcaption>Bastidores</figcaption>
-            </figure>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 3. PERGUNTAS FREQUENTES: texto à esquerda e perguntas à direita no computador -->
-      <section id="faq" class="faq">
-        <div class="row g-4 g-lg-5">
-
-          <div class="col-12 col-lg-5">
-            <p class="etiqueta">Perguntas frequentes</p>
-            <h2>Dúvidas?</h2>
-            <p class="introducao">Se não encontrares aqui a resposta, escreve-nos.</p>
-            <a href="contact.html" class="botao-principal">Falar connosco</a>
-          </div>
-
-          <div class="col-12 col-lg-7">
-            <!-- COMPONENTE BOOTSTRAP 2: Accordion (data-bs-parent deixa só uma resposta aberta de cada vez) -->
-            <div class="accordion perguntas" id="faqAccordion">
-
-              <!-- Pergunta 1 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#resposta1" aria-expanded="true" aria-controls="resposta1">O que é um evento “fora de cena”?</button>
-                </h3>
-                <div id="resposta1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">É um encontro cultural pequeno, muitas vezes informal: um concerto numa sala de estar, uma leitura numa livraria, um cinema ao ar livre, uma oficina numa garagem. Damos-lhe o mesmo destaque que aos grandes palcos.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 2 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta2" aria-expanded="false" aria-controls="resposta2">Como submeto um pequeno evento? Tem custos?</button>
-                </h3>
-                <div id="resposta2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">Divulgar no Fora de Cena é gratuito. Basta preencher o formulário na página de <a href="contact.html">Contacto</a> com o nome, a data, o local e uma breve descrição do evento.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 3 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta3" aria-expanded="false" aria-controls="resposta3">Como sei se um evento é grátis ou pago?</button>
-                </h3>
-                <div id="resposta3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">Cada cartão mostra o preço. No <a href="catalogue.html">Catálogo</a> podes usar o filtro de preço para ver só eventos grátis ou só eventos pagos.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 4 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta4" aria-expanded="false" aria-controls="resposta4">Onde compro os bilhetes?</button>
-                </h3>
-                <div id="resposta4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">O Fora de Cena não vende bilhetes. A compra ou reserva é feita diretamente com o espaço ou com quem organiza o evento.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 5 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta5" aria-expanded="false" aria-controls="resposta5">Posso ver o que acontece num dia específico?</button>
-                </h3>
-                <div id="resposta5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">Sim. No <a href="catalogue.html">Catálogo</a>, usa o calendário e clica no dia para veres os eventos dessa data.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 6 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta6" aria-expanded="false" aria-controls="resposta6">Os eventos são só no centro do Porto?</button>
-                </h3>
-                <div id="resposta6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">Não. Procuramos programação em toda a cidade — da Foz a Campanhã, do Bonfim a Miragaia.</div>
-                </div>
-              </div>
-
-              <!-- Pergunta 7 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resposta7" aria-expanded="false" aria-controls="resposta7">Os espaços são acessíveis a pessoas com mobilidade reduzida?</button>
-                </h3>
-                <div id="resposta7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">Depende do espaço, porque alguns encontros acontecem em casas, garagens ou escadarias. Confirma as condições de acesso com quem organiza antes de ires.</div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-
-  <!-- Footer -->
-  <footer class="site-footer mt-auto">
-    <div class="container-fluid px-3 px-md-4 px-lg-5 pt-5 pb-4">
-      <div class="row gy-4 justify-content-between">
-
-        <!-- Coluna 1: Marca e descrição -->
-        <div class="col-12 col-lg-5">
-          <div class="logo-marca footer-logo d-inline-flex align-items-baseline gap-2 mb-3">
-            <span>fora de <span class="logo-cena">cena</span></span>
-          </div>
-          <p class="footer-desc mb-0" style="max-width: 380px;">
-            A agenda cultural do Porto que dá o mesmo palco aos grandes espetáculos e aos pequenos encontros de bairro.
+      <!-- Barra inferior do footer -->
+      <div class="footer-bottom">
+        <div class="container-fluid px-3 px-md-4 px-lg-5 py-3">
+          <p class="footer-copy mb-0">
+            &copy; 2026 Fora de Cena &middot; Feito no Porto
           </p>
         </div>
-
-        <!-- Coluna 2: Navegar -->
-        <div class="col-6 col-md-4 col-lg-3">
-          <h6 class="footer-heading mb-3">NAVEGAR</h6>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="catalogo.html" class="footer-link">Catálogo de eventos</a></li>
-            <li><a href="sobre.html" class="footer-link">Sobre nós</a></li>
-            <li><a href="galeria-faq.html" class="footer-link">Galeria &amp; perguntas</a></li>
-            <li><a href="propor.html" class="footer-link">Propor um evento</a></li>
-          </ul>
-        </div>
-
-        <!-- Coluna 3: Contacto -->
-        <div class="col-6 col-md-4 col-lg-3">
-          <h6 class="footer-heading mb-3">CONTACTO</h6>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="mailto:ola@foradecena.pt" class="footer-link">ola@foradecena.pt</a></li>
-            <li class="footer-text-muted">Porto, Portugal</li>
-          </ul>
-        </div>
-
       </div>
-    </div>
+    </footer>
 
-    <!-- Barra inferior do footer -->
-    <div class="footer-bottom">
-      <div class="container-fluid px-3 px-md-4 px-lg-5 py-3">
-        <p class="footer-copy mb-0">&copy; 2026 Fora de Cena &middot; Feito no Porto</p>
-      </div>
-    </div>
-  </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!--Script do Dark / Light Mode -->
+    <script>
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById("toggleTheme");
 
-  <!--Script do Dark / Light Mode -->
-  <script>
-    const htmlEl = document.documentElement;
-    const btn = document.getElementById('toggleTheme');
+      const savedTheme = localStorage.getItem("theme") || "light";
+      htmlEl.setAttribute("data-bs-theme", savedTheme);
+      btn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
 
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    htmlEl.setAttribute('data-bs-theme', savedTheme);
-    btn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-    btn.addEventListener('click', () => {
-      const currentTheme = htmlEl.getAttribute('data-bs-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-bs-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
-      btn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
-    });
-  </script>
-
-</body>
+      btn.addEventListener("click", () => {
+        const currentTheme = htmlEl.getAttribute("data-bs-theme");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-bs-theme", nextTheme);
+        localStorage.setItem("theme", nextTheme);
+        btn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
+      });
+    </script>
+  </body>
 </html>

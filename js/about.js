@@ -7,8 +7,8 @@
 // 1. Procurar a secção dos números na página
 const seccaoNumeros = document.getElementById('numeros');
 
-// 2. Só continuar se a secção existir (evita erros na consola
-//    noutras páginas, como pede o professor)
+// 2. Só continuo se a secção existir. Assim o script não dá erro
+//    na consola noutras páginas
 if (seccaoNumeros) {
 
   // 3. Apanhar todos os <p class="numero-valor"> (30, 14 e 25)

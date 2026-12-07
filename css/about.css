@@ -44,7 +44,7 @@
 .titulo-seccao {
   font-size: 2.5rem;
   font-weight: 400;
-  color: var(--noite); /* guia: --noite = texto sobre fundo claro */
+  color: var(--noite); /* --noite: quase preto, para o texto sobre fundo claro */
   margin-bottom: 2rem;
 }
 
@@ -60,7 +60,7 @@
   padding-left: 0;
 }
 
-/* Itálicos de destaque a terracota (guia de estilo) */
+/* As palavras em itálico dos títulos ficam a terracota */
 .titulo-pagina em,
 .missao-texto em {
   color: var(--terracota);
@@ -83,6 +83,7 @@
   max-width: 20ch; /* corta a linha a ~20 letras para o título não ficar muito comprido */
 }
 
+/* No computador o título cresce para 3.5rem */
 @media (min-width: 992px) {
   .titulo-pagina h1 {
     font-size: 3.5rem;
@@ -95,8 +96,8 @@
 .foto-principal {
   width: 100%;
   height: auto;
-  border-radius: var(--raio); /* 16px, como pede o guia para cartões */
-  object-fit: cover;
+  border-radius: var(--raio); /* 16px, o mesmo arredondamento dos cartões do site */
+  object-fit: cover; /* evita que a foto fique esticada se o espaço mudar de proporção */
   box-shadow: var(--sombra);
 }
 
@@ -136,6 +137,7 @@
   margin-bottom: 1rem;
 }
 
+/* Título do cartão quase preto, texto em --texto-suave para dar hierarquia */
 .cartao-historia h3 {
   color: var(--noite);
 }
@@ -147,6 +149,7 @@
 
 /* ---------- 4. MISSÃO (faixa escura) ---------- */
 
+/* Fundo --noite e texto claro: é a única faixa escura da página, para a missão se destacar */
 .missao {
   background-color: var(--noite);
   color: var(--texto-claro);
@@ -191,6 +194,7 @@
   border-right: none;
 }
 
+/* Número grande em Fraunces. No telemóvel é 2.5rem e no tablet 4rem (regra no fim da secção) */
 .numero-valor {
   font-family: var(--font-titulos);
   font-size: 2.5rem;
@@ -228,6 +232,7 @@
   padding-top: 1.5rem;
 }
 
+/* "01, 02, 03" em itálico terracota, a mesma ideia dos números da História */
 .valor-numero {
   font-family: var(--font-titulos);
   font-style: italic;
@@ -247,6 +252,7 @@
 
 /* ---------- 7. EQUIPA ---------- */
 
+/* text-align: center: foto, nome e bio centrados no cartão */
 .cartao-equipa {
   height: 100%;
   padding: 1.5rem;
@@ -268,9 +274,10 @@
 
 .cartao-equipa h3 {
   font-size: 1.25rem;
-  color: var(--noite); /* quase preto, cor do guia */
+  color: var(--noite); /* quase preto */
 }
 
+/* Texto pequeno em --texto-suave. margin-bottom: 0 para não sobrar espaço no fundo do cartão */
 .bio {
   font-size: 0.9rem;
   color: var(--texto-suave);
@@ -279,6 +286,7 @@
 
 /* ---------- 8. CONVITE PARA CONTACTO ---------- */
 
+/* Fundo --azulejo de reserva: o padrão de azulejo (no fim do ficheiro) pinta por cima porque está mais abaixo */
 .convite {
   background-color: var(--azulejo);
   color: var(--texto-claro);
@@ -303,6 +311,7 @@
   }
 }
 
+/* Sem margem em baixo, para o título ficar alinhado com o botão */
 .convite h2 {
   margin-bottom: 0;
 }
@@ -369,7 +378,7 @@
   border-bottom: 1px solid rgba(245, 238, 224, 0.14);
 }
 
-/*PADRÃO DE AZULEJO*/
+/* PADRÃO DE AZULEJO: o mesmo fundo de losangos da página Início, usado aqui na faixa do convite */
 
 .pattern-azulejo-losango {
   background-color: #060e20;
