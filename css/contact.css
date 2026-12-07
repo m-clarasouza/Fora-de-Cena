@@ -48,3 +48,8 @@
   cursor: pointer;
 }
 
+/* Iguala a cor do texto da coluna de contacto à cor clara do tema no dark mode */
+[data-bs-theme="dark"] section[aria-labelledby="contactHeading"] > .col-lg-5 .text-secondary,
+[data-bs-theme="dark"] section[aria-labelledby="contactHeading"] > .col-lg-5 .text-muted {
+  color: var(--texto-claro) !important;
+}
