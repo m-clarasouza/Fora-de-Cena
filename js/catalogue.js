@@ -1,24 +1,42 @@
+/*
+   catalogue.js — dados dos eventos + lógica do catálogo e da página inicial
+
+   Este ficheiro é carregado em DUAS páginas:
+   - catalogue.html -> iniciar():        cartões (F1), filtros e pesquisa (F2) e calendário
+   - index.html     -> atualizarInicio(): contadores e secção "Hoje"
+   Cada função verifica se os elementos da página existem; se não existirem, não faz nada.
+
+   Ordem do ficheiro:
+   1. Utilitários (funções pequenas de ajuda)
+   2. Dados (o array de eventos)
+   3. Estado guardado (localStorage) e leitura do endereço (URL)
+   4. Página do catálogo
+   5. Página inicial
+   */
+
+// IIFE: tudo fica "fechado" aqui dentro e não choca com variáveis de outros ficheiros (ex.: script.js)
 (function () {
-  "use strict";
+  "use strict"; // modo estrito: o JavaScript avisa de erros comuns
 
-  // Evita erro se o ficheiro for carregado duas vezes
-  if (window.__catalogoForaDeCenaCarregado) return;
-  window.__catalogoForaDeCenaCarregado = true;
+  const STORAGE_KEY = "fora_de_cena_catalogo_v7"; // nome com que o estado fica guardado no localStorage
+  const DATA_BASE_ISO = "2026-12-03";             // "hoje" de reserva, se a data real não for dezembro de 2026
+  const MES_BASE = new Date(2026, 11, 1);         // dezembro de 2026 (em JavaScript os meses começam em 0: 11 = dezembro)
 
-  const STORAGE_KEY = "fora_de_cena_catalogo_v7";
-  const DATA_BASE_ISO = "2026-12-03"; // dia usado como "hoje" se a data real estiver fora de dezembro de 2026
-  const MES_BASE = new Date(2026, 11, 1);
+  /* 1. UTILITÁRIOS */
 
-  /* ---------- Utilitários ---------- */
-
+  // Protege o HTML: troca caracteres especiais (& < > ") por versões seguras.
+  // Usamos isto sempre que metemos texto dentro de um template com innerHTML.
   function esc(texto) {
-    return String(texto ?? "")
+    return String(texto ?? "") // ?? "" = se vier null/undefined, usa texto vazio
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
 
+  // Prepara texto para comparar na pesquisa: minúsculas e SEM acentos.
+  // Assim "musica" encontra "Música". (normalize("NFD") separa a letra do acento,
+  // e o replace remove os acentos soltos.)
   function normalizar(texto) {
     return String(texto ?? "")
       .toLowerCase()
@@ -26,8 +44,9 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
+  // "2026-12-03" -> "quinta-feira, 3 de dezembro"
   function formatarDataPt(iso) {
-    const [a, m, d] = iso.split("-").map(Number);
+    const [a, m, d] = iso.split("-").map(Number); // separa em ano, mês, dia (números)
     return new Date(a, m - 1, d).toLocaleDateString("pt-PT", {
       weekday: "long",
       day: "numeric",
@@ -35,16 +54,19 @@
     });
   }
 
+  // 0 -> "Grátis"; 4.5 -> "4,50 €"; 22 -> "22 €"
   function formatarPreco(preco) {
     if (preco === 0) return "Grátis";
     const texto = Number.isInteger(preco) ? String(preco) : preco.toFixed(2).replace(".", ",");
     return `${texto} €`;
   }
 
+  // (2026, 11, 3) -> "2026-12-03". padStart(2, "0") põe o zero à esquerda (3 -> "03").
   function formatISO(ano, mes0, dia) {
     return `${ano}-${String(mes0 + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
   }
 
+  // "2026-12-19" -> primeiro dia desse mês (1 de dezembro). Se o texto não for uma data válida, usa o mês base.
   function mesDoISO(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) {
       return new Date(MES_BASE.getFullYear(), MES_BASE.getMonth(), 1);
@@ -53,6 +75,8 @@
     return new Date(a, m - 1, 1);
   }
 
+  // Devolve o "hoje" do site. Se estivermos em dezembro de 2026 usa o dia real;
+  // senão usa o dia de reserva (assim a demonstração funciona em qualquer data).
   function calcularHoje() {
     const agora = new Date();
     if (agora.getFullYear() === 2026 && agora.getMonth() === 11) {
@@ -63,9 +87,13 @@
 
   const HOJE_ISO = calcularHoje();
 
-  /* ---------- Dados ---------- */
+  /* 2. DADOS (F1: o array de onde nascem os cartões) */
 
-  // Cria um evento. O texto da data é gerado automaticamente a partir de dataISO.
+  // Cria UM evento (um objeto). Ordem dos parâmetros:
+  // id, título, categoria (para filtrar), etiqueta (texto no cartão), descrição,
+  // data (AAAA-MM-DD), hora de início, hora de fim, local, preço (0 = grátis),
+  // escala ("Destaque" ou "Fora de cena"), imagem, nota extra (opcional).
+  // O texto da data ("quinta-feira, 3 de dezembro") é gerado automaticamente a partir da data.
   function ev(id, titulo, categoria, categoriaLabel, descricao, dataISO, horaInicio, horaFim, local, preco, escala, imagem, notaExtra) {
     return {
       id,
@@ -85,6 +113,7 @@
     };
   }
 
+  // O ARRAY de eventos (cada elemento é um objeto criado com ev(...)).
   const EVENTOS_BASE = [
     ev(1, "Arquiteturas do Silêncio", "Exposição", "EXPOSIÇÃO",
       "Exposição sobre o vazio na arquitetura contemporânea, entre a fotografia e a maqueta.",
@@ -105,7 +134,7 @@
     ev(5, "Cineclube de bairro: Aniki-Bóbó", "Cinema", "CINEMA",
       "O clássico de Manoel de Oliveira projetado na sala da associação, com conversa no fim.",
       "2026-12-04", "21:00", "23:00", "Associação de Moradores de Miragaia · Miragaia", 0, "Fora de cena",
-      "img/cineclube.catalogo.jpg"),
+      "img/aniki.jpg"),
     ev(6, "Jam session aberta", "Música", "MÚSICA",
       "Traz o instrumento. Banda residente abre, depois o palco é de todos.",
       "2026-12-04", "22:30", "01:00", "Passos Manuel · Baixa", 0, "Fora de cena",
@@ -224,11 +253,13 @@
       "img/Cartaz-O-TESOURO-DO-NATAL-UM-MUSICAL.jpg")
   ];
 
-  // Eventos semanais: 1 cartão na grelha + 1 entrada por dia no calendário
+  // Eventos que se repetem todas as semanas (maracatu às quintas, Bamu às sextas).
+  // Na grelha de cartões aparece UM cartão por evento; no calendário aparece UMA entrada por cada dia.
   function gerarRecorrenciasDezembro2026() {
     const diasQuintas = ["2026-12-03", "2026-12-10", "2026-12-17", "2026-12-24", "2026-12-31"];
     const diasSextas = ["2026-12-04", "2026-12-11", "2026-12-18", "2026-12-25"];
 
+    // Dados comuns a todas as quintas-feiras
     const maracatu = {
       titulo: "Roda & Baque: Encontro de Maracatu",
       categoria: "Música",
@@ -243,6 +274,7 @@
       imagem: "img/baqueflores.jpg"
     };
 
+    // Dados comuns a todas as sextas-feiras
     const bamu = {
       titulo: "Bamu Zunta Mon: Encontro de Sexta",
       categoria: "Festa & Rua",
@@ -257,6 +289,7 @@
       imagem: "img/bamu.jpg"
     };
 
+    // "...maracatu" (spread) copia todas as propriedades do objeto; depois acrescentamos/alteramos algumas
     const cartaoMaracatu = {
       ...maracatu,
       id: 100,
@@ -273,6 +306,7 @@
       dataTexto: "sextas-feiras de dezembro (ex.: 11 de dezembro)"
     };
 
+    // .map() percorre cada dia e cria um evento por dia, para o calendário
     const calendario = [
       ...diasQuintas.map((iso, i) => ({
         ...maracatu,
@@ -294,17 +328,20 @@
   }
 
   const recorrencias = gerarRecorrenciasDezembro2026();
+  // Dois arrays finais: um para os cartões e outro para o calendário
   const EVENTOS_CARTOES = [...EVENTOS_BASE, ...recorrencias.cartoes];
   const EVENTOS_CALENDARIO = [...EVENTOS_BASE, ...recorrencias.calendario];
 
-  /* ---------- Peças de HTML partilhadas ---------- */
+  /* ---------- Pedaços de HTML partilhados (etiquetas dos cartões) ---------- */
 
+  // Etiqueta "Destaque" (azul) ou "Fora de cena" (terracota)
   function badgeEscalaHTML(e) {
     return e.escala === "Destaque"
       ? `<span class="badge-custom badge-destaque">Destaque</span>`
       : `<span class="badge-custom badge-fora">Fora de cena</span>`;
   }
 
+  // Etiqueta verde "Grátis" ou etiqueta branca com o preço
   function badgePrecoHTML(e) {
     const texto = formatarPreco(e.preco);
     return e.preco === 0
@@ -312,17 +349,20 @@
       : `<span class="price-badge">${texto}</span>`;
   }
 
-  /* ---------- Estado guardado ---------- */
+  /* 3. ESTADO GUARDADO (localStorage) E ENDEREÇO (URL) */
 
+  // Valores permitidos para os filtros (usados para validar o que vem do localStorage)
   const CATEGORIAS = ["Todos", "Música", "Teatro", "Exposição", "Cinema", "Literatura", "Dança", "Oficina", "Festa & Rua"];
   const ENTRADAS = ["Todos", "Grátis", "Pagos"];
   const ESCALAS = ["Tudo", "Destaque", "Fora de cena"];
 
+  // Guarda filtros, vista e dia selecionado, para a página se lembrar ao voltar.
+  // try/catch: se o localStorage estiver bloqueado, o site continua a funcionar.
   function guardarEstado(estado) {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({
+        JSON.stringify({ // JSON.stringify transforma o objeto em texto (o localStorage só guarda texto)
           pesquisa: estado.pesquisa,
           categoria: estado.categoria,
           entrada: estado.entrada,
@@ -338,17 +378,18 @@
     }
   }
 
+  // Lê o que foi guardado (ou devolve null se não houver nada)
   function carregarEstado() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      return raw ? JSON.parse(raw) : null; // JSON.parse transforma o texto outra vez em objeto
     } catch (e) {
       return null;
     }
   }
 
-  // Lê o dia pedido na URL: ?dia=2026-12-10  ou  #calendario?dia=2026-12-10
-  // "#calendario" sozinho abre o calendário no dia de hoje.
+  // Lê o dia pedido no endereço: ?dia=2026-12-10  ou  #calendario?dia=2026-12-10
+  // (é assim que os links "Ver no calendário" abrem o dia certo). "#calendario" sozinho = hoje.
   function lerDiaDaUrl() {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -366,12 +407,13 @@
     }
   }
 
-  /* ---------- Página do catálogo ---------- */
+  /*4. PÁGINA DO CATÁLOGO */
 
   function iniciar() {
     const catalogList = document.getElementById("catalogList");
-    if (!catalogList) return;
+    if (!catalogList) return; // não estamos no catálogo (ex.: página inicial): não faz nada
 
+    // Vai buscar UMA vez todos os elementos de que precisamos
     const resultsCount = document.getElementById("resultsCount");
     const searchInput = document.getElementById("searchInput");
     const categoryFilter = document.getElementById("categoryFilter");
@@ -393,11 +435,14 @@
     const selectedDayCount = document.getElementById("selectedDayCount");
     const selectedDayList = document.getElementById("selectedDayList");
 
+    // Estado inicial: o que veio do endereço > o que estava guardado > valores por defeito
     const salvo = carregarEstado() || {};
     const diaUrl = lerDiaDaUrl();
     const diaInicial =
       diaUrl || (/^\d{4}-\d{2}-\d{2}$/.test(salvo.diaSelecionado || "") ? salvo.diaSelecionado : HOJE_ISO);
 
+    // O "estado" é um objeto com tudo o que a página precisa de saber neste momento.
+    // Quando o utilizador muda um filtro, muda-se o estado e redesenha-se a página.
     const estado = {
       pesquisa: typeof salvo.pesquisa === "string" ? salvo.pesquisa : "",
       categoria: CATEGORIAS.includes(salvo.categoria) ? salvo.categoria : "Todos",
@@ -412,8 +457,10 @@
       diaSelecionado: diaInicial
     };
 
-    /* --- Vista --- */
+    /* --- Alternar entre Cartões e Calendário --- */
 
+    // Mostra uma vista e esconde a outra. classList.toggle("d-none", condição) liga a classe
+    // d-none (display: none do Bootstrap) quando a condição é verdadeira e desliga quando é falsa.
     function aplicarVista() {
       const isCalendario = estado.vista === "calendario";
 
@@ -427,6 +474,7 @@
       if (calendarViewSection) calendarViewSection.classList.toggle("d-none", !isCalendario);
     }
 
+    // Abre o calendário num dia concreto (usado pelo link "Ver no calendário" de cada cartão)
     function abrirCalendarioNoDia(dataISO, fazerScroll = true) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dataISO || "")) return;
 
@@ -448,6 +496,7 @@
       }
     }
 
+    // Faz os controlos (caixa, lista, botões) refletirem o estado atual
     function sincronizarControlosUI() {
       if (searchInput) searchInput.value = estado.pesquisa;
       if (categoryFilter) categoryFilter.value = estado.categoria;
@@ -460,14 +509,16 @@
       });
     }
 
+    // Cria os botões de categoria (um por cada item de CATEGORIAS)
     function renderChips() {
       if (!categoryChips) return;
 
       categoryChips.innerHTML = CATEGORIAS.map((cat) => {
-        const ativo = estado.categoria === cat ? "active" : "";
-        return `<button type="button" class="filter-pill ${ativo}" data-category="${esc(cat)}">${esc(cat)}</button>`;
+        const ativo = estado.categoria === cat;
+        return `<button type="button" class="filter-pill ${ativo ? "active" : ""}" aria-pressed="${ativo}" data-category="${esc(cat)}">${esc(cat)}</button>`;
       }).join("");
 
+      // Cada botão, ao ser clicado, muda a categoria e atualiza a página
       categoryChips.querySelectorAll("[data-category]").forEach((btn) => {
         btn.addEventListener("click", () => {
           estado.categoria = btn.dataset.category;
@@ -478,12 +529,15 @@
       });
     }
 
-    /* --- Filtros --- */
+    /* --- F2: filtros e pesquisa --- */
 
+    // Recebe a lista completa e devolve só os eventos que passam em TODOS os filtros.
+    // .filter() percorre o array e guarda os elementos para os quais a função devolve true.
     function filtrarEventos(lista) {
-      const termo = normalizar(estado.pesquisa.trim());
+      const termo = normalizar(estado.pesquisa.trim()); // texto da pesquisa, sem espaços nas pontas e sem acentos
 
       return lista.filter((e) => {
+        // Pesquisa: o termo tem de aparecer (includes) em pelo menos um destes campos
         const matchTexto =
           !termo ||
           normalizar(e.titulo).includes(termo) ||
@@ -492,8 +546,10 @@
           normalizar(e.notaExtra).includes(termo) ||
           normalizar(e.categoriaLabel).includes(termo);
 
+        // Categoria: "Todos" deixa passar tudo
         const matchCat = estado.categoria === "Todos" || e.categoria === estado.categoria;
 
+        // Entrada: grátis = preço 0; pagos = preço maior que 0
         const matchEntrada =
           estado.entrada === "Todos" ||
           (estado.entrada === "Grátis" && e.preco === 0) ||
@@ -501,17 +557,22 @@
 
         const matchEscala = estado.escala === "Tudo" || e.escala === estado.escala;
 
+        // O evento só aparece se passar nos 4 filtros ao mesmo tempo
         return matchTexto && matchCat && matchEntrada && matchEscala;
       });
     }
 
-    /* --- Cartões --- */
+    /* --- F1: os cartões criados por JavaScript --- */
 
+    // Recebe a lista (já filtrada) e desenha um cartão por evento.
+    // Os dados são nossos e passam por esc(), por isso é seguro usar innerHTML.
     function renderCartoes(lista) {
+      // Contador de resultados ("1 evento" / "12 eventos")
       if (resultsCount) {
         resultsCount.textContent = lista.length === 1 ? "1 evento" : `${lista.length} eventos`;
       }
 
+      // Sem resultados: mostra uma mensagem em vez de uma página vazia
       if (!lista.length) {
         catalogList.innerHTML = `
           <div class="col-12">
@@ -520,6 +581,8 @@
         return;
       }
 
+      // .map() transforma cada evento num bloco de HTML; .join("") junta tudo num só texto.
+      // Layout: 1 coluna no telemóvel, 2 em sm, 4 em lg (col-12 col-sm-6 col-lg-3).
       catalogList.innerHTML = lista
         .map(
           (e) => `
@@ -551,13 +614,15 @@
                     <span>${esc(e.local)}</span>
                   </div>
                 </div>
-                <a href="#calendario?dia=${esc(e.dataISO)}" class="card-link ver-no-calendario-link" data-open-date="${esc(e.dataISO)}">Ver no calendário &rarr;</a>
+                <a href="#calendario?dia=${esc(e.dataISO)}" class="card-link" data-open-date="${esc(e.dataISO)}">Ver no calendário &rarr;</a>
               </div>
             </article>
           </div>`
         )
         .join("");
 
+      // Como os cartões acabaram de ser criados, é agora que se ligam os cliques.
+      // preventDefault() impede o link de mudar de página; em vez disso abre-se o calendário.
       catalogList.querySelectorAll("[data-open-date]").forEach((link) => {
         link.addEventListener("click", (evClick) => {
           evClick.preventDefault();
@@ -565,17 +630,18 @@
         });
       });
 
-      // Se uma imagem não carregar, mostra um fundo neutro em vez de ícone partido
+      // Se uma imagem não carregar, esconde-a (a cor de fundo do .card-img-wrapper aparece no lugar).
+      // "invisible" é uma classe do Bootstrap (visibility: hidden).
       catalogList.querySelectorAll("img.card-img-top").forEach((img) => {
         img.addEventListener("error", () => {
-          img.style.visibility = "hidden";
-          if (img.parentElement) img.parentElement.style.backgroundColor = "var(--areia)";
+          img.classList.add("invisible");
         });
       });
     }
 
     /* --- Calendário --- */
 
+    // Desenha o mês atual: um botão por dia, com pontinhos verde/azul se houver eventos grátis/pagos
     function renderCalendario(listaFiltrada) {
       if (!calendarGrid || !calendarMonthLabel) return;
 
@@ -585,7 +651,11 @@
       calendarMonthLabel.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
 
       const primeiroDia = new Date(ano, mes, 1);
-      const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+      const ultimoDia = new Date(ano, mes + 1, 0).getDate(); // dia 0 do mês seguinte = último dia deste mês
+
+      // getDay() dá 0 para domingo, mas o nosso calendário começa na segunda-feira.
+      // (getDay() + 6) % 7 converte: segunda = 0, terça = 1 ... domingo = 6.
+      // O resultado é o número de células vazias antes do dia 1.
       const offsetSeg = (primeiroDia.getDay() + 6) % 7;
 
       const celulas = [];
@@ -595,8 +665,8 @@
 
       for (let dia = 1; dia <= ultimoDia; dia++) {
         const iso = formatISO(ano, mes, dia);
-        const doDia = listaFiltrada.filter((e) => e.dataISO === iso);
-        const temGratis = doDia.some((e) => e.preco === 0);
+        const doDia = listaFiltrada.filter((e) => e.dataISO === iso); // eventos deste dia
+        const temGratis = doDia.some((e) => e.preco === 0);           // some() = "algum cumpre?"
         const temPago = doDia.some((e) => e.preco > 0);
 
         const classes = ["cal-day-btn"];
@@ -615,6 +685,7 @@
 
       calendarGrid.innerHTML = celulas.join("");
 
+      // Clicar num dia seleciona-o e mostra os eventos desse dia
       calendarGrid.querySelectorAll("[data-date]").forEach((btn) => {
         btn.addEventListener("click", () => {
           estado.diaSelecionado = btn.dataset.date;
@@ -626,6 +697,7 @@
       });
     }
 
+    // Desenha a lista de eventos do dia selecionado (painel à direita do calendário)
     function renderEventosDoDia(listaFiltrada) {
       if (!selectedDayList || !selectedDayTitle || !selectedDayCount) return;
 
@@ -639,7 +711,7 @@
       selectedDayCount.textContent = eventosDia.length === 1 ? "1 evento" : `${eventosDia.length} eventos`;
 
       if (!eventosDia.length) {
-        selectedDayList.innerHTML = `<p class="mb-0 text-muted">Sem eventos neste dia com os filtros atuais.</p>`;
+        selectedDayList.innerHTML = `<p class="mb-0 text-body-secondary">Sem eventos neste dia com os filtros atuais.</p>`;
         return;
       }
 
@@ -671,6 +743,7 @@
 
     /* --- Atualização geral --- */
 
+    // Sempre que um filtro muda: refiltra, redesenha cartões e calendário e guarda o estado
     function atualizarTudo() {
       renderCartoes(filtrarEventos(EVENTOS_CARTOES));
       const filtradosCalendario = filtrarEventos(EVENTOS_CALENDARIO);
@@ -679,8 +752,9 @@
       guardarEstado(estado);
     }
 
-    /* --- Eventos dos controlos --- */
+    /* --- Ligar os controlos (addEventListener) --- */
 
+    // "Limpar filtros": volta a tudo como no início e apaga o que estava guardado
     if (clearFiltersBtn) {
       clearFiltersBtn.addEventListener("click", () => {
         estado.pesquisa = "";
@@ -704,6 +778,7 @@
       });
     }
 
+    // Caixa de pesquisa: o evento "input" dispara a cada letra escrita (pesquisa em tempo real)
     if (searchInput) {
       searchInput.addEventListener("input", () => {
         estado.pesquisa = searchInput.value;
@@ -711,6 +786,7 @@
       });
     }
 
+    // Lista de categorias: o evento "change" dispara quando se escolhe outra opção
     if (categoryFilter) {
       categoryFilter.addEventListener("change", () => {
         estado.categoria = categoryFilter.value;
@@ -719,6 +795,7 @@
       });
     }
 
+    // Botões de entrada (Todos / Grátis / Pagos): o valor está no atributo data-price
     document.querySelectorAll("[data-price]").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.entrada = btn.dataset.price;
@@ -727,6 +804,7 @@
       });
     });
 
+    // Botões de escala (Tudo / Destaques / Fora de cena): valor em data-scale
     document.querySelectorAll("[data-scale]").forEach((btn) => {
       btn.addEventListener("click", () => {
         estado.escala = btn.dataset.scale;
@@ -754,6 +832,7 @@
       });
     }
 
+    // Setas do calendário: new Date(ano, mês ± 1, 1) passa para o mês anterior/seguinte
     if (prevMonthBtn) {
       prevMonthBtn.addEventListener("click", () => {
         estado.mesAtual = new Date(estado.mesAtual.getFullYear(), estado.mesAtual.getMonth() - 1, 1);
@@ -770,6 +849,7 @@
       });
     }
 
+    // "Voltar a hoje"
     if (resetTodayBtn) {
       resetTodayBtn.addEventListener("click", () => {
         estado.mesAtual = new Date(MES_BASE.getFullYear(), MES_BASE.getMonth(), 1);
@@ -781,7 +861,7 @@
       });
     }
 
-    /* --- Arranque --- */
+    /* --- Arranque: desenha tudo pela primeira vez --- */
 
     sincronizarControlosUI();
     renderChips();
@@ -789,11 +869,13 @@
     atualizarTudo();
   }
 
-  /* ---------- Página inicial ---------- */
+  /*5. PÁGINA INICIAL (secção "Hoje" e contadores) */
 
+  // Preenche a secção "Hoje" do index.html: data, link do calendário e lista de eventos.
+  // Os ids têm de existir no HTML: todayList, todayKicker, titulo-hoje, todayCalendarLink.
   function renderHoje() {
     const todayList = document.getElementById("todayList");
-    if (!todayList) return;
+    if (!todayList) return; // não estamos na página inicial
 
     const todayKicker = document.getElementById("todayKicker");
     const tituloHoje = document.getElementById("titulo-hoje");
@@ -805,6 +887,7 @@
     let kicker = "HOJE";
 
     if (!eventos.length) {
+      // new Set(...) remove datas repetidas; .sort() ordena (as datas ISO ordenam-se como texto)
       const datasFuturas = [...new Set(EVENTOS_CALENDARIO.filter((e) => e.dataISO > HOJE_ISO).map((e) => e.dataISO))].sort();
       if (datasFuturas.length) {
         diaISO = datasFuturas[0];
@@ -827,6 +910,7 @@
       return;
     }
 
+    // Ordena por hora de início (cópia do array com [...eventos], para não alterar o original)
     eventos = [...eventos].sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
     todayList.innerHTML = eventos
@@ -852,6 +936,7 @@
       .join("");
   }
 
+  // Contadores da página inicial (HOJE / PRÓXIMOS / GRÁTIS) e secção "Hoje"
   function atualizarInicio() {
     const elHoje = document.getElementById("statHoje");
     const elProximos = document.getElementById("statProximos");
@@ -870,15 +955,8 @@
     renderHoje();
   }
 
-  function arrancarTudo() {
-    iniciar();
-    atualizarInicio();
-  }
-
-  // Funciona quer o script esteja no <head> quer no fim do <body>
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arrancarTudo);
-  } else {
-    arrancarTudo();
-  }
+  /* ARRANQUE
+     O <script> tem "defer", por isso o HTML já está lido quando chegamos aqui*/
+  iniciar();
+  atualizarInicio();
 })();

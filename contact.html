@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fora de Cena — Porto</title>
+  <!--icon-->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Ctext%20y=%27.9em%27%20font-size=%2790%27%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
   <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
   <!-- Bootstrap-->
@@ -14,54 +16,59 @@
   <link rel="stylesheet" href="css/contact.css">
   <!-- Ícones do Bootstrap -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="js/script.js" defer></script> <!--tema claro/escuro-->
+  <script src="js/contact.js" defer></script> <!--formulário-->
+
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
-  <!--Header + menu sanduíche -->
-  <header class="navbar navbar-expand-lg border-bottom py-3 sticky-top site-header">
+    <!-- CABEÇALHO: <header> contém o <nav> (menu) sticky-top = fica colado ao topo quando se faz scroll -->
+  <header class="site-header sticky-top border-bottom">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Navegação principal">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
 
       <!-- LOGO -->
-      <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
-      <span>fora de <span class="logo-cena">cena</span></span>
-      <span class="logo-sub ms-1">PORTO</span>
-      </a>
+    <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
+    <span>fora de <span class="logo-cena">cena</span></span>
+    <span class="logo-sub ms-1">PORTO</span>
+    </a>
 
-      <!-- Sanduíche mobile -->
+      <!-- sanduíche mobile só aparece abaixo de 992px (navbar-expand-lg). O Bootstrap abre/fecha o menu com data-bs-toggle="collapse" apontando para o id do menu -->
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuSanduiche"
               aria-controls="menuSanduiche" aria-expanded="false" aria-label="Abrir menu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Links de navegação + botão dark mode -->
+      <!-- links de navegação + botão tema -->
       <div class="collapse navbar-collapse justify-content-end" id="menuSanduiche">
-        <ul class="navbar-nav list-unstyled align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0">
-          <li class="nav-item">
+        <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0">
+        <li class="nav-item">
+          <!-- "active" marca a página atual -->
             <a class="nav-link nav-custom text-nowrap" href="index.html">Início</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="catalogue.html">Catálogo</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="about.html">Sobre</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="gallery-faq.html">Galeria &amp; FAQ</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap nav-pill active" href="contact.html">Contacto</a>
-          </li>
-          <!--Botão Dark Mode-->
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+        </li>
+        <li class="nav-item">
+            <a class="nav-link nav-custom nav-pill active text-nowrap" href="contact.html">Contacto</a>
+        </li>
+        <!--botão dark mode-->
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <button id="toggleTheme" type="button" class="btn-theme-circle" aria-label="Alternar tema">
-              🌙
+            🌙
             </button>
-          </li>
+        </li>
         </ul>
       </div>
-
     </div>
+  </nav>
   </header>
 
   <!-- SECÇÃO: CONTACTO -->
@@ -167,75 +174,12 @@
   </div>
   </section>
 
-  <script>
-  (function () {
-    const CONFIG_ASSUNTOS = {
-      "Propor evento": {
-        mostrarDataLocal: true,
-        label: "Fala-nos do evento",
-        placeholder: "O que é, a que horas, se é grátis ou pago, como se reserva..."
-      },
-      "Parceria": {
-        mostrarDataLocal: false,
-        label: "Proposta de parceria",
-        placeholder: "Conta-nos sobre o teu espaço, coletivo ou projeto e como gostarias de colaborar..."
-      },
-      "Outro": {
-        mostrarDataLocal: false,
-        label: "Mensagem",
-        placeholder: "Escreve aqui a tua dúvida, sugestão ou comentário..."
-      }
-    };
-
-    function iniciarFormulario() {
-      const botoes = document.querySelectorAll(".subject-btn");
-      if (!botoes.length) return;
-
-      const inputsAssunto = document.querySelectorAll('input[name="assunto"]');
-      const linhaDataLocal = document.getElementById("dataEvento")?.closest(".row");
-      const mensagemLabel = document.querySelector('label[for="mensagem"]');
-      const mensagemInput = document.getElementById("mensagem");
-
-      botoes.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const assunto = btn.dataset.subject;
-          const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
-
-          botoes.forEach((b) => {
-            const ativo = b === btn;
-            b.classList.toggle("btn-dark", ativo);
-            b.classList.toggle("btn-outline-secondary", !ativo);
-            b.setAttribute("aria-pressed", String(ativo));
-          });
-
-          inputsAssunto.forEach((inp) => {
-            inp.value = assunto;
-          });
-
-          if (linhaDataLocal) {
-            linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
-          }
-
-          if (mensagemLabel) mensagemLabel.textContent = config.label;
-          if (mensagemInput) mensagemInput.placeholder = config.placeholder;
-        });
-      });
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", iniciarFormulario);
-    } else {
-      iniciarFormulario();
-    }
-  })();
-</script>
-
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="site-footer mt-auto">
     <div class="container-fluid px-3 px-md-4 px-lg-5 pt-5 pb-4">
       <div class="row gy-4 justify-content-between">
 
-        <!-- Coluna 1: Marca e descrição -->
+         <!-- Coluna 1: marca e descrição (a largura máxima do texto está no CSS, em .footer-desc) -->
         <div class="col-12 col-lg-5">
           <div class="logo-marca footer-logo d-inline-flex align-items-baseline gap-2 mb-3">
             <span>fora de <span class="logo-cena">cena</span></span>
@@ -245,20 +189,20 @@
           </p>
         </div>
 
-        <!-- Coluna 2: Navegar -->
+        <!-- Coluna 2: navegação. -->
         <div class="col-6 col-md-4 col-lg-3">
-          <h6 class="footer-heading mb-3">NAVEGAR</h6>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="catalogo.html" class="footer-link">Catálogo de eventos</a></li>
-            <li><a href="sobre.html" class="footer-link">Sobre nós</a></li>
-            <li><a href="galeria-faq.html" class="footer-link">Galeria &amp; perguntas</a></li>
-            <li><a href="propor.html" class="footer-link">Propor um evento</a></li>
-          </ul>
+        <p class="footer-heading mb-3">NAVEGAR</p>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+        <li><a href="catalogue.html" class="footer-link">Catálogo de eventos</a></li>
+        <li><a href="about.html" class="footer-link">Sobre nós</a></li>
+        <li><a href="gallery-faq.html" class="footer-link">Galeria &amp; perguntas</a></li>
+        <li><a href="contact.html" class="footer-link">Propor um evento</a></li>
+        </ul>
         </div>
 
         <!-- Coluna 3: Contacto -->
         <div class="col-6 col-md-4 col-lg-3">
-          <h6 class="footer-heading mb-3">CONTACTO</h6>
+          <p class="footer-heading mb-3">CONTACTO</p>
           <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
             <li><a href="mailto:ola@foradecena.pt" class="footer-link">ola@foradecena.pt</a></li>
             <li class="footer-text-muted">Porto, Portugal</li>
@@ -276,25 +220,9 @@
     </div>
   </footer>
 
+ 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!--Script do Dark / Light Mode -->
-  <script>
-    const htmlEl = document.documentElement;
-    const btn = document.getElementById('toggleTheme');
-
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    htmlEl.setAttribute('data-bs-theme', savedTheme);
-    btn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-    btn.addEventListener('click', () => {
-      const currentTheme = htmlEl.getAttribute('data-bs-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-bs-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
-      btn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
-    });
-  </script>
 
 </body>
 </html>
+

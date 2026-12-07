@@ -1,4 +1,11 @@
-/* VARIÁVEIS DO GUIA DE ESTILO */
+/* VARIÁVEIS DO GUIA DE ESTILO 
+style.css — CSS GERAL (igual em todas as páginas)
+   Tem: variáveis do guia de estilo, tipografia, cabeçalho,
+   botão do tema, modo escuro e rodapé.
+   Carrega DEPOIS do Bootstrap e ANTES do CSS de cada página.
+  VARIÁVEIS DO GUIA DE ESTILO
+   Definidas uma vez em :root e usadas com var(--nome) em todo o lado.
+   Para mudar uma cor do site inteiro, muda-se só aqui. */
 :root {
  --papel: #FAF4E9; /*fundo geral de todas as páginas*/
  --cartao: #F0FAF3; /*fundo de cartões de eventos, formulários e calendário*/
@@ -24,6 +31,7 @@ body {
  font-family: var(--font-texto);
  background-color: var(--papel);
  color: var(--tinta);
+ /* transição suave quando se muda entre claro e escuro */
  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -35,6 +43,8 @@ h1, h2, h3 {
 /*  HEADER & NAVEGAÇÃO GLOBAL */
 .site-header {
  background-color: var(--papel);
+ /* !important é preciso porque a classe border-bottom do Bootstrap
+     também usa !important na cor da borda */
  border-color: var(--linha) !important;
 }
 
@@ -62,10 +72,9 @@ h1, h2, h3 {
  color: var(--texto-suave);
 }
 
-.navbar-nav,
-.navbar-nav .nav-item {
- list-style: none;
-}
+/* Links do menu. O padding leva !important porque o Bootstrap define o padding
+   lateral com um seletor mais forte (.navbar-expand-lg .navbar-nav .nav-link).
+   (O "nowrap" vem da classe text-nowrap do HTML, por isso não é repetido aqui.) */
 
 .nav-custom {
  color: var(--texto-suave);
@@ -97,6 +106,7 @@ h1, h2, h3 {
  border: 1px solid var(--linha);
  background-color: var(--card);
  color: var(--tinta);
+  /* inline-flex + align/justify center = emoji centrado no círculo */
  display: inline-flex;
  align-items: center;
  justify-content: center;
@@ -104,22 +114,20 @@ h1, h2, h3 {
  line-height: 1;
  padding: 0;
  cursor: pointer;
- transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+ transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-
 .btn-theme-circle:hover {
  background-color: var(--areia);
  border-color: var(--tinta);
 }
-@media (min-width: 992px) {
- .btn-theme-circle {
-   transform: translateX(-12px);
- }
- .btn-theme-circle:active {
-   transform: translateX(-12px) scale(0.96);
- }
-}
 
+
+/* ---------------------------------------------------------
+   MODO ESCURO
+   O Bootstrap 5.3 usa o atributo data-bs-theme="dark" no <html>.
+   O JavaScript (js/script.js) liga e desliga esse atributo;
+   estas regras só valem enquanto ele existir.
+   --------------------------------------------------------- */
 /* DARK MODE */
 [data-bs-theme="dark"] body {
  background-color: var(--noite);
@@ -169,44 +177,41 @@ h1, h2, h3 {
 }
 
 /* FOOTER GLOBAL */
-footer.site-footer,
-footer.site-footer[data-bs-theme],
-[data-bs-theme="dark"] footer.site-footer,
-[data-bs-theme="light"] footer.site-footer {
- background-color: var(--noite) !important;
- color: var(--texto-claro) !important;
+footer.site-footer {
+  background-color: var(--noite);
+  color: var(--texto-claro);
 }
 
 footer.site-footer .logo-marca,
 footer.site-footer .footer-logo {
- color: var(--texto-claro) !important;
- font-size: 1.75rem;
+  color: var(--texto-claro);
+  font-size: 1.75rem;
 }
 
 footer.site-footer .logo-cena {
- color: var(--terracota) !important;
+ color: var(--terracota) 
 }
 
 footer.site-footer .footer-desc {
- color: var(--linha) !important;
- font-size: 0.9rem;
- line-height: 1.65;
- max-width: 380px;
+ color: var(--linha);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 380px; /* texto não fica demasiado largo (antes estava num style="" no HTML) */
 }
 
 footer.site-footer .footer-heading {
- color: var(--texto-claro) !important;
- font-family: var(--font-texto);
- font-size: 0.72rem;
- font-weight: 700;
- letter-spacing: 0.16em;
- text-transform: uppercase;
+  color: var(--texto-claro);
+  font-family: var(--font-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 footer.site-footer a,
 footer.site-footer .footer-link {
- color: var(--texto-claro) !important;
- text-decoration: none !important;
+ color: var(--texto-claro);
+ text-decoration: none;
  font-size: 0.88rem;
  transition: color 0.2s ease;
 }
@@ -214,7 +219,6 @@ footer.site-footer .footer-link {
 footer.site-footer a:hover,
 footer.site-footer .footer-link:hover {
  color: var(--terracota) !important;
- text-decoration: none !important;
 }
 
 footer.site-footer .footer-text-muted {
