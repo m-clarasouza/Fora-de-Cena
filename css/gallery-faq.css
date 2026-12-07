@@ -1,5 +1,6 @@
-/* ============ GALERIA ============ */
-/* As cores, fontes, raio e sombra vêm das variáveis do css/style.css */
+/* ============ GALERIA & FAQ ============ */
+/* Estilos só desta página. Uso as variáveis do style.css (cores, fontes, raio e sombra)
+   para ficar igual ao resto do site */
 
 /* ---------- 1. TÍTULO DA PÁGINA ---------- */
 
@@ -18,6 +19,7 @@
   margin-bottom: 1rem;
 }
 
+/* Título em Fraunces normal (400), mais pequeno no telemóvel e maior a partir de 992px (regra abaixo) */
 .titulo-galeria h1 {
   font-size: 2.2rem;
   font-weight: 400;
@@ -25,7 +27,7 @@
   margin-bottom: 1rem;
 }
 
-/* Itálico de destaque a terracota (guia de estilo) */
+/* O "em cena" do título fica em itálico e a terracota */
 .titulo-galeria h1 em {
   color: var(--terracota);
 }
@@ -33,7 +35,7 @@
 .introducao {
   font-size: 1.05rem;
   color: var(--texto-suave);
-  max-width: 60ch; /* a linha não fica demasiado comprida (a frase tem ~55 letras) */
+  max-width: 60ch; /* Limito a linha a ~60 letras para se ler bem. A frase cabe toda numa linha */
 }
 
 /* No computador o título fica maior */
@@ -45,7 +47,8 @@
 
 /* ---------- 2. CARROSSEL ---------- */
 
-/* Cantos arredondados e sombra; overflow: hidden corta as fotos nos cantos */
+/* Carrossel com cantos arredondados e sombra (overflow: hidden corta as fotos nos cantos).
+   max-width: 70% deixa-o mais estreito e as margens auto centram-no */
 .carrossel {
   border-radius: var(--raio);
   overflow: hidden;
@@ -82,6 +85,7 @@
   background: linear-gradient(to top, rgba(9, 19, 40, 0.8), transparent);
 }
 
+/* Na legenda, a etiqueta e o título ficam claros (--texto-claro) para se lerem sobre a foto */
 .legenda-carrossel .etiqueta {
   color: var(--texto-claro);
   margin-bottom: 0.25rem;
@@ -94,6 +98,7 @@
   margin-bottom: 0;
 }
 
+/* No computador há mais espaço: a legenda ganha mais margem e o título cresce */
 @media (min-width: 992px) {
   .legenda-carrossel {
     padding: 4rem 3rem 3rem;
@@ -110,6 +115,7 @@
   margin-top: 1rem;
 }
 
+/* margin: 0 tira a margem que o browser põe por defeito nos figure */
 .foto-grelha {
   margin: 0;
 }
@@ -129,6 +135,7 @@
   transform: translateY(-4px);
 }
 
+/* Legenda pequena e cinzenta (--texto-suave) por baixo de cada foto */
 .foto-grelha figcaption {
   font-size: 0.85rem;
   color: var(--texto-suave);
@@ -136,6 +143,7 @@
 }
 
 /* ---------- DARK MODE ---------- */
+/* No tema escuro, os textos escuros passam a cores claras para se lerem no fundo escuro */
 
 [data-bs-theme="dark"] .titulo-galeria h1 {
   color: var(--texto-claro);
@@ -153,6 +161,7 @@
   padding-top: 4rem;
 }
 
+/* O "Dúvidas?" usa o mesmo tamanho dos títulos de secção da página Sobre */
 .faq h2 {
   font-size: 2.5rem;
   font-weight: 400;
@@ -178,9 +187,8 @@
   color: var(--texto-claro);
 }
 
-/* Accordion: o Bootstrap usa variáveis próprias (--bs-accordion-...).
-   Em vez de reescrever as regras dele, só trocamos essas variáveis
-   pelas cores do nosso guia de estilo. */
+/* Em vez de reescrever as regras do accordion, troco só as variáveis do Bootstrap
+   (--bs-accordion-...) pelas cores do site: fundo --cartao e pergunta aberta --areia */
 .perguntas {
   --bs-accordion-bg: var(--background-color, #ffffff);
   --bs-accordion-border-color: var(--linha);
@@ -192,17 +200,27 @@
   --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(220, 98, 52, 0.35); /* terracota transparente */
 }
 
+/* Perguntas com peso 500, um pouco mais fortes que o texto normal */
 .perguntas .accordion-button {
   font-weight: 500;
 }
 
+/* Respostas em --texto-suave e com mais espaço entre linhas, para se lerem melhor */
 .perguntas .accordion-body {
   color: var(--texto-suave);
   line-height: 1.65;
 }
 
+/* Links nas respostas: terracota e a negrito; ao passar o rato ficam vermelhos (tinta) e sublinhados */
 .perguntas .accordion-body a {
-  color: var(--azulejo);
+  color: var(--terracota);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.perguntas .accordion-body a:hover {
+  color: var(--tinta);
+  text-decoration: underline;
 }
 
 @media (min-width: 992px) {
@@ -227,4 +245,9 @@
 
 [data-bs-theme="dark"] .perguntas .accordion-body {
   color: var(--linha);
+}
+
+/* O vermelho escuro quase não se vê no fundo escuro: ao passar o rato fica claro */
+[data-bs-theme="dark"] .perguntas .accordion-body a:hover {
+  color: var(--texto-claro);
 }
