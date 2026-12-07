@@ -60,3 +60,63 @@
       iniciarFormularioContacto();
     }
   })();
+(function () {
+    const CONFIG_ASSUNTOS = {
+      "Propor evento": {
+        mostrarDataLocal: true,
+        label: "Fala-nos do evento",
+        placeholder: "O que é, a que horas, se é grátis ou pago, como se reserva..."
+      },
+      "Parceria": {
+        mostrarDataLocal: false,
+        label: "Proposta de parceria",
+        placeholder: "Conta-nos sobre o teu espaço, coletivo ou projeto e como gostarias de colaborar..."
+      },
+      "Outro": {
+        mostrarDataLocal: false,
+        label: "Mensagem",
+        placeholder: "Escreve aqui a tua dúvida, sugestão ou comentário..."
+      }
+    };
+
+    function iniciarFormulario() {
+      const botoes = document.querySelectorAll(".subject-btn");
+      if (!botoes.length) return;
+
+      const inputsAssunto = document.querySelectorAll('input[name="assunto"]');
+      const linhaDataLocal = document.getElementById("dataEvento")?.closest(".row");
+      const mensagemLabel = document.querySelector('label[for="mensagem"]');
+      const mensagemInput = document.getElementById("mensagem");
+
+      botoes.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const assunto = btn.dataset.subject;
+          const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
+
+          botoes.forEach((b) => {
+            const ativo = b === btn;
+            b.classList.toggle("btn-dark", ativo);
+            b.classList.toggle("btn-outline-secondary", !ativo);
+            b.setAttribute("aria-pressed", String(ativo));
+          });
+
+          inputsAssunto.forEach((inp) => {
+            inp.value = assunto;
+          });
+
+          if (linhaDataLocal) {
+            linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
+          }
+
+          if (mensagemLabel) mensagemLabel.textContent = config.label;
+          if (mensagemInput) mensagemInput.placeholder = config.placeholder;
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarFormulario);
+    } else {
+      iniciarFormulario();
+    }
+  })();

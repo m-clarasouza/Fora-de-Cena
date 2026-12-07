@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo — Fora de Cena Porto</title>
-  <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
+  <!-- icons -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Ctext%20y=%27.9em%27%20font-size=%2790%27%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+ <!-- Fontes do guia de estilo: Fraunces (títulos) e Archivo (texto) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
   <!-- Bootstrap 5.3 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,54 +15,57 @@
   <!-- CSS da página do catálogo -->
   <link rel="stylesheet" href="css/catalogue.css">
   <script src="js/catalogue.js" defer></script>
+  <script src="js/script.js" defer></script> <!--tema claro/escuro-->
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
-  <!-- Header + menu sanduíche -->
-  <header class="navbar navbar-expand-lg border-bottom py-3 sticky-top site-header">
+    <!-- CABEÇALHO: <header> contém o <nav> (menu) sticky-top = fica colado ao topo quando se faz scroll -->
+  <header class="site-header sticky-top border-bottom">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Navegação principal">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
 
       <!-- LOGO -->
-      <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
-        <span>fora de <span class="logo-cena">cena</span></span>
-        <span class="logo-sub ms-1">PORTO</span>
-      </a>
+    <a href="index.html" class="navbar-brand logo-marca d-inline-flex align-items-baseline gap-2 m-0">
+    <span>fora de <span class="logo-cena">cena</span></span>
+    <span class="logo-sub ms-1">PORTO</span>
+    </a>
 
-      <!-- Sanduíche mobile -->
+      <!-- sanduíche mobile só aparece abaixo de 992px (navbar-expand-lg). O Bootstrap abre/fecha o menu com data-bs-toggle="collapse" apontando para o id do menu -->
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuSanduiche"
               aria-controls="menuSanduiche" aria-expanded="false" aria-label="Abrir menu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Links de navegação + botão dark mode -->
+      <!-- links de navegação + botão tema -->
       <div class="collapse navbar-collapse justify-content-end" id="menuSanduiche">
-        <ul class="navbar-nav list-unstyled align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0">
-          <li class="nav-item">
+        <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0 mb-0">
+        <li class="nav-item">
+          <!-- "active" marca a página atual -->
             <a class="nav-link nav-custom text-nowrap" href="index.html">Início</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-custom text-nowrap nav-pill active" href="catalogue.html">Catálogo</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
+            <a class="nav-link nav-custom  nav-pill active text-nowrap" href="catalogue.html">Catálogo</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="about.html">Sobre</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="gallery-faq.html">Galeria &amp; FAQ</a>
-          </li>
-          <li class="nav-item">
+        </li>
+        <li class="nav-item">
             <a class="nav-link nav-custom text-nowrap" href="contact.html">Contacto</a>
-          </li>
-          <!-- Botão Dark Mode -->
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+        </li>
+        <!--botão dark mode-->
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <button id="toggleTheme" type="button" class="btn-theme-circle" aria-label="Alternar tema">
-              🌙
+            🌙
             </button>
-          </li>
+        </li>
         </ul>
       </div>
-
     </div>
+  </nav>
   </header>
 
   <!-- Conteúdo Principal -->
@@ -85,8 +90,9 @@
         </div>
       </div>
 
-      <!-- Painel de Pesquisa e Filtros -->
+       <!-- PESQUISA E FILTROS (F2 do enunciado) -->
       <section class="filters-panel p-3 p-md-4 mb-4" aria-label="Pesquisa e filtros de eventos">
+         <!-- Caixa de pesquisa. O label está escondido (visually-hidden) mas existe, para os leitores de ecrã -->
         <div class="mb-3">
           <label for="searchInput" class="visually-hidden">Procurar por nome, espaço ou bairro</label>
           <input id="searchInput" type="search" class="form-control search-input" placeholder="Procurar por nome, espaço ou bairro...">
@@ -95,7 +101,7 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <div id="categoryChips" class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           </div>
-
+          <!-- Lista de categorias (faz o mesmo que os botões; o JS mantém os dois sincronizados) -->
           <div class="d-flex align-items-center gap-2">
             <label for="categoryFilter" class="filter-label mb-0">Categoria:</label>
             <select id="categoryFilter" class="form-select form-select-sm filter-select">
@@ -112,6 +118,7 @@
           </div>
         </div>
 
+          <!-- Filtros por entrada e escala. data-price / data-scale guardam o valor que o JS vai ler -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2 border-top filters-divider">
           <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="filter-label">ENTRADA</span>
@@ -132,13 +139,14 @@
 
       <!-- Contador de resultados -->
       <p id="resultsCount" class="results-count mb-3">20 eventos</p>
-
-      <!-- VISTA 1: Grelha de Cartões (#catalogList preenchido pelo JS) -->
+     
       <section id="cardsViewSection" aria-label="Lista de eventos em cartões">
+       <!-- VISTA 1: cartões (F1 do enunciado). O #catalogList começa vazio e o JavaScript cria os cartões. -->
+        <h2 class="visually-hidden">Eventos</h2>
         <div id="catalogList" class="row g-4"></div>
       </section>
 
-      <!-- VISTA 2: Calendário Mensal + Eventos do Dia -->
+      <!-- VISTA 2: Calendário Mensal + Eventos do Dia (d-none = escondida até se carregar em "Calendário")-->
       <section id="calendarViewSection" class="d-none" aria-label="Calendário de eventos">
         <div class="row g-4 align-items-start">
           <!-- Coluna do Calendário -->
@@ -156,6 +164,7 @@
                 <span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span>
               </div>
 
+               <!-- Os dias do mês são criados pelo JavaScript (renderCalendario) -->
               <div id="calendarGrid" class="calendar-grid"></div>
 
               <div class="calendar-legend d-flex flex-wrap align-items-center gap-3 mt-3 pt-3">
@@ -178,7 +187,7 @@
               <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 pb-3 mb-4 day-events-header">
                 <div>
                   <p id="selectedDayKicker" class="day-kicker mb-1">HOJE</p>
-                  <h2 id="selectedDayTitle" class="day-title-large mb-0">Quinta-feira, 3 de dezembro</h2>
+                  <h2 id="selectedDayTitle" class="day-title-large mb-0">Dia selecionado</h2>
                 </div>
                 <span id="selectedDayCount" class="day-count">0 eventos</span>
               </div>
@@ -187,7 +196,6 @@
           </div>
         </div>
       </section>
-
     </div>
   </main>
 
