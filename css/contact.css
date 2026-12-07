@@ -1,7 +1,6 @@
 /* Formulário de contacto */
-
-.btn-cta-orange {
-  background-color: #fd7e14;
+.btn-cta-terracota {
+  background-color: #8D1626;
   color: white !important;
   border: none;
   border-radius: 999px;
@@ -11,6 +10,14 @@
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--sombra);
+}
+
+.btn.btn-cta-terracota:hover,
+.btn.btn-cta-terracota:focus,
+.btn.btn-cta-terracota:active {
+  background-color: #8D1626 !important; 
+  color: white !important;
+  border: none;
 }
 
 /* Etiqueta do topo em letra maiúscula */
@@ -23,3 +30,4 @@
   color: var(--terracota);
   margin-bottom: 1rem;
 }
+
