@@ -511,7 +511,6 @@
 .event-card .card-link:hover,
 .event-card .card-link:focus-visible {
   color: var(--tinta); 
-  text-decoration: underline;
   text-underline-offset: 3px;
 }
 
