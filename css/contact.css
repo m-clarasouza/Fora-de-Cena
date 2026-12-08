@@ -111,3 +111,24 @@
   opacity: 0.85;
   cursor: pointer;
 }
+
+/* Modo escuro: sempre terracota */
+[data-bs-theme="dark"] .btn-cta-terracota,
+[data-bs-theme="dark"] .btn.btn-cta-terracota,
+[data-bs-theme="dark"] .btn.btn-cta-terracota:hover,
+[data-bs-theme="dark"] .btn.btn-cta-terracota:focus,
+[data-bs-theme="dark"] .btn.btn-cta-terracota:active {
+  background-color: var(--terracota) !important;
+  border-color: var(--terracota4) !important;
+  color: var(--texto-claro) !important;
+}
+
+/* Hover / focus / active no modo claro: terracota */
+.btn.btn-cta-terracota:hover,
+.btn.btn-cta-terracota:focus,
+.btn.btn-cta-terracota:active {
+  background-color: var(--terracota) !important;
+  border-color: var(--terracota4) !important;
+  color: var(--texto-claro) !important;
+  transform: translateY(-2px);
+}
