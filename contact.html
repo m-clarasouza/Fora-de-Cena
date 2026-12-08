@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <script src="js/script.js" defer></script> <!--tema claro/escuro-->
   <script src="js/contact.js" defer></script> <!--formulário-->
-
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -72,24 +71,23 @@
   </header>
 
   <!-- SECÇÃO: CONTACTO -->
-   <main class="container py-5 px-4 px-md-5">
-    <div class="row align-items-center g-5 mx-lg-5">
-   <section class="row justify-content-center my-5 py-3" aria-labelledby="contactHeading">
-  <div class="col-lg-5 pe-lg-4">
-        <p class="etiqueta">Contacto</p>
-
-        <h1 id="contactHeading" class="display-3 fw-normal mb-4">
-          Dá palco ao <span class="contact-accent">teu</span> encontro.
-        </h1>
-
-        <p class="text-secondary mb-5">
-          Concerto em casa, leitura, oficina, exposição numa garagem? Envia-nos os detalhes.
-          Também gostamos de ouvir sugestões, críticas e propostas de parceria.
-        </p>
-
+   <!-- PRINCIPAL -->
+  <main class="flex-grow-1 py-5">
+    <div class="container-fluid px-3 px-md-4 px-lg-5">
+      <section aria-labelledby="contactHeading">
+        <div class="row g-4 g-lg-5 justify-content-center align-items-center">
+          <div class="col-12 col-lg-5">
+            <p class="etiqueta">Contacto</p>
+            <h1 id="contactHeading" class="display-4 fw-normal mb-4">
+              Dá palco ao <span class="contact-accent">teu</span> encontro.
+            </h1>
+            <p class="introducao mb-5">
+              Concerto em casa, leitura, oficina, exposição numa garagem? Envia-nos os detalhes.
+              Também gostamos de ouvir sugestões, críticas e propostas de parceria.
+            </p>
         <div class="d-flex flex-column gap-4">
           <div class="d-flex align-items-start gap-3">
-            <i class="bi bi-envelope text-secondary fs-5" aria-hidden="true"></i>
+            <i class="bi bi-envelope fs-5 info-icon" aria-hidden="true"></i>
             <div>
               <div class="text-uppercase text-muted fw-semibold small">Email</div>
               <a href="mailto:ola@foradecena.pt" class="text-secondary text-decoration-none">ola@foradecena.pt</a>
@@ -115,54 +113,60 @@
       </div>
 
       <!-- Coluna Direita: Formulário -->
-      <div class="col-lg-7">
-        <div class="card border rounded-4 shadow-sm p-4 p-sm-5 bg-white" data-bs-theme="light">
-          <form action="#" method="POST">
+      <div class=" col-12 col-lg-7">
+        <div class="card border rounded-4 shadow-sm p-4 p-sm-5">
+          <!-- Alerta de Feedback -->
+           <div id="formFeedback" class="alert d-none mb-4" role="alert"></div>
+
+          <form id="contactForm" action="#" method="POST" novalidate>
+          
 
             <!-- Assunto -->
             <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
               <span class="text-uppercase text-secondary fw-semibold small me-2">Assunto</span>
               <button type="button" class="btn btn-dark btn-sm subject-btn" data-subject="Propor evento">Propor evento</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Parceria">Parceria</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Outro">Outro</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Parceria" aria-pressed="false">Parceria</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm subject-btn" data-subject="Outro" aria-pressed="false">Outro</button>
               <input type="hidden" id="assuntoInput" name="assunto" value="Propor evento">
             </div>
 
             <!-- Nome e Email -->
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label for="nome" class="form-label text-uppercase text-secondary fw-semibold small">Nome</label>
-                <input type="text" class="form-control bg-light" id="nome" name="nome" required>
+                <label for="nome" class="form-label text-uppercase text-secondary fw-semibold small">Nome *</label>
+                <input type="text" class="form-control" id="nome" name="nome" required>
+              <div class="invalid-feedback">Por favor, introduz o nome.</div>
               </div>
               <div class="col-md-6">
-                <label for="email" class="form-label text-uppercase text-secondary fw-semibold small">Email</label>
-                <input type="email" class="form-control bg-light" id="email" name="email" required>
-              </div>
+                <label for="email" class="form-label text-uppercase text-secondary fw-semibold small">Email *</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              <div class="invalid-feedback">Introduz um endereço de email válido.</div></div>
             </div>
+          
+          
 
             <!-- Data e Local -->
-            <div class="row g-3 mb-4">
+            <div class="row g-3 mb-4" id="linhaDataLocal">
               <div class="col-md-6">
                 <label for="dataEvento" class="form-label text-uppercase text-secondary fw-semibold small">Data do evento</label>
-                <input type="date" class="form-control bg-light" id="dataEvento" name="data_evento">
+                <input type="date" class="form-control" id="dataEvento" name="data_evento">
               </div>
               <div class="col-md-6">
                 <label for="local" class="form-label text-uppercase text-secondary fw-semibold small">Local / Bairro</label>
-                <input type="text" class="form-control bg-light" id="local" name="local" placeholder="ex.: Livraria X, Bonfim">
+                <input type="text" class="form-control" id="local" name="local" placeholder="ex.: Livraria X, Bonfim">
               </div>
             </div>
 
             <!-- Mensagem -->
             <div class="mb-4">
-              <label for="mensagem" class="form-label text-uppercase text-secondary fw-semibold small">Fala-nos do evento</label>
+              <label for="mensagem" id="mensagemLabel" class="form-label text-uppercase text-secondary fw-semibold small">Fala-nos do evento</label>
               <textarea
-                class="form-control bg-light"
+                class="form-control"
                 id="mensagem"
                 name="mensagem"
                 rows="5"
                 placeholder="O que é, a que horas, se é grátis ou pago, como se reserva..."
-                required
-              ></textarea>
+                required></textarea>
             </div>
 
             <!-- Botão Enviar -->
@@ -170,9 +174,10 @@
           </form>
         </div>
       </div>
-    </main>
   </div>
   </section>
+    </div>
+  </main>
 
   <!-- FOOTER -->
   <footer class="site-footer mt-auto">
@@ -184,7 +189,7 @@
           <div class="logo-marca footer-logo d-inline-flex align-items-baseline gap-2 mb-3">
             <span>fora de <span class="logo-cena">cena</span></span>
           </div>
-          <p class="footer-desc mb-0" style="max-width: 380px;">
+          <p class="footer-desc footer-desc-limit mb-0">
             A agenda cultural do Porto que dá o mesmo palco aos grandes espetáculos e aos pequenos encontros de bairro.
           </p>
         </div>

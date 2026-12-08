@@ -1,122 +1,128 @@
-  (function () {
-    const CONFIG_ASSUNTOS = {
-      "Propor evento": {
-        mostrarCamposEvento: true,
-        label: "Fala-nos do evento",
-        placeholder: "O que é, a que horas, se é grátis ou pago, como se reserva..."
-      },
-      "Parceria": {
-        mostrarCamposEvento: false,
-        label: "Proposta de parceria",
-        placeholder: "Conta-nos sobre o teu espaço, coletivo ou projeto e como gostarias de colaborar..."
-      },
-      "Outro": {
-        mostrarCamposEvento: false,
-        label: "Mensagem",
-        placeholder: "Escreve aqui a tua dúvida, sugestão ou comentário..."
-      }
-    };
-
-    function iniciarFormularioContacto() {
-      const botoes = document.querySelectorAll(".subject-btn");
-      const inputAssunto = document.getElementById("assuntoInput");
-      const camposEvento = document.getElementById("camposEvento");
-      const mensagemLabel = document.getElementById("mensagemLabel");
-      const mensagemInput = document.getElementById("mensagem");
-
-      if (!botoes.length) return;
-
-      botoes.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const assunto = btn.dataset.subject;
-          const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
-
-          // 1. Atualiza o visual dos botões
-          botoes.forEach((b) => {
-            const ativo = b === btn;
-            b.classList.toggle("btn-dark", ativo);
-            b.classList.toggle("btn-outline-secondary", !ativo);
-            b.setAttribute("aria-pressed", String(ativo));
-          });
-
-          // 2. Atualiza o valor oculto do assunto
-          if (inputAssunto) inputAssunto.value = assunto;
-
-          // 3. Mostra ou esconde Data e Local
-          if (camposEvento) {
-            camposEvento.classList.toggle("d-none", !config.mostrarCamposEvento);
-          }
-
-          // 4. Adapta o título e o placeholder da caixa de mensagem
-          if (mensagemLabel) mensagemLabel.textContent = config.label;
-          if (mensagemInput) mensagemInput.placeholder = config.placeholder;
-        });
-      });
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", iniciarFormularioContacto);
-    } else {
-      iniciarFormularioContacto();
-    }
-  })();
 (function () {
-    const CONFIG_ASSUNTOS = {
-      "Propor evento": {
-        mostrarDataLocal: true,
-        label: "Fala-nos do evento",
-        placeholder: "O que é, a que horas, se é grátis ou pago, como se reserva..."
-      },
-      "Parceria": {
-        mostrarDataLocal: false,
-        label: "Proposta de parceria",
-        placeholder: "Conta-nos sobre o teu espaço, coletivo ou projeto e como gostarias de colaborar..."
-      },
-      "Outro": {
-        mostrarDataLocal: false,
-        label: "Mensagem",
-        placeholder: "Escreve aqui a tua dúvida, sugestão ou comentário..."
-      }
-    };
+  "use strict";
 
-    function iniciarFormulario() {
-      const botoes = document.querySelectorAll(".subject-btn");
-      if (!botoes.length) return;
+  const CONFIG_ASSUNTOS = {
+    "Propor evento": {
+      mostrarDataLocal: true,
+      label: "Fala-nos do evento *",
+      placeholder: "O que é, a que horas, se é grátis ou pago, como se reserva..."
+    },
+    "Parceria": {
+      mostrarDataLocal: false,
+      label: "Proposta de parceria *",
+      placeholder: "Conta-nos sobre o teu espaço, coletivo ou projeto e como gostarias de colaborar..."
+    },
+    "Outro": {
+      mostrarDataLocal: false,
+      label: "Mensagem *",
+      placeholder: "Escreve aqui a tua dúvida, sugestão ou comentário..."
+    }
+  };
 
-      const inputsAssunto = document.querySelectorAll('input[name="assunto"]');
-      const linhaDataLocal = document.getElementById("dataEvento")?.closest(".row");
-      const mensagemLabel = document.querySelector('label[for="mensagem"]');
-      const mensagemInput = document.getElementById("mensagem");
+  function iniciarFormularioContacto() {
+    const form = document.getElementById("contactForm");
+    const botoes = document.querySelectorAll(".subject-btn");
+    const inputAssunto = document.getElementById("assuntoInput");
+    const linhaDataLocal = document.getElementById("linhaDataLocal");
+    const mensagemLabel = document.getElementById("mensagemLabel");
+    const mensagemInput = document.getElementById("mensagem");
+    const feedbackBox = document.getElementById("formFeedback");
 
-      botoes.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const assunto = btn.dataset.subject;
-          const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
+    if (!form) return;
 
-          botoes.forEach((b) => {
-            const ativo = b === btn;
-            b.classList.toggle("btn-dark", ativo);
-            b.classList.toggle("btn-outline-secondary", !ativo);
-            b.setAttribute("aria-pressed", String(ativo));
-          });
+    botoes.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const assunto = btn.dataset.subject;
+        const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
 
-          inputsAssunto.forEach((inp) => {
-            inp.value = assunto;
-          });
-
-          if (linhaDataLocal) {
-            linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
-          }
-
-          if (mensagemLabel) mensagemLabel.textContent = config.label;
-          if (mensagemInput) mensagemInput.placeholder = config.placeholder;
+        botoes.forEach((b) => {
+          const ativo = b === btn;
+          b.classList.toggle("btn-dark", ativo);
+          b.classList.toggle("btn-outline-secondary", !ativo);
+          b.setAttribute("aria-pressed", String(ativo));
         });
-      });
-    }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", iniciarFormulario);
-    } else {
-      iniciarFormulario();
-    }
-  })();
+        if (inputAssunto) inputAssunto.value = assunto;
+
+        if (linhaDataLocal) {
+          linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
+        }
+
+        if (mensagemLabel) mensagemLabel.textContent = config.label;
+        if (mensagemInput) mensagemInput.placeholder = config.placeholder;
+      });
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const nome = document.getElementById("nome");
+      const email = document.getElementById("email");
+      const mensagem = document.getElementById("mensagem");
+
+      let valido = true;
+
+      if (!nome.value.trim()) {
+        nome.classList.add("is-invalid");
+        nome.classList.remove("is-valid");
+        valido = false;
+      } else {
+        nome.classList.remove("is-invalid");
+        nome.classList.add("is-valid");
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
+        email.classList.add("is-invalid");
+        email.classList.remove("is-valid");
+        valido = false;
+      } else {
+        email.classList.remove("is-invalid");
+        email.classList.add("is-valid");
+      }
+
+      if (!mensagem.value.trim()) {
+        mensagem.classList.add("is-invalid");
+        mensagem.classList.remove("is-valid");
+        valido = false;
+      } else {
+        mensagem.classList.remove("is-invalid");
+        mensagem.classList.add("is-valid");
+      }
+
+      if (valido) {
+        feedbackBox.className = "alert alert-success mb-4";
+        feedbackBox.textContent = "Mensagem enviada com sucesso! Responderemos o mais breve possível.";
+        feedbackBox.classList.remove("d-none");
+
+        form.reset();
+
+        if (linhaDataLocal) {
+          linhaDataLocal.classList.remove("d-none");
+        }
+        if (mensagemLabel) {
+          mensagemLabel.textContent = CONFIG_ASSUNTOS["Propor evento"].label;
+        }
+        if (mensagemInput) {
+          mensagemInput.placeholder = CONFIG_ASSUNTOS["Propor evento"].placeholder;
+        }
+
+        setTimeout(() => {
+          [nome, email, mensagem].forEach((el) => el.classList.remove("is-valid"));
+          feedbackBox.classList.add("d-none");
+        }, 4000);
+      } else {
+        feedbackBox.className = "alert alert-danger mb-4";
+        feedbackBox.textContent = "Por favor, preenche todos os campos obrigatórios (*).";
+        feedbackBox.classList.remove("d-none");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarFormularioContacto);
+  } else {
+    iniciarFormularioContacto();
+  }
+})();

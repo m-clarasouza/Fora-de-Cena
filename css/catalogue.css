@@ -1,465 +1,444 @@
-/* cabeçalho */
-.catalogo-kicker {
-  font-family: var(--font-texto);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--terracota);
+/* --------------------------------------------------
+catalogue.css — Estilos específicos da página Catálogo
+Identity: Fora de Cena Porto
+-------------------------------------------------- */
+
+/* --- 1. CABEÇALHO EDITORIAL --- */
+.catalogo-kicker,
+.day-kicker,
+.filter-label,
+.event-category {
+font-family: var(--font-texto);
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+}
+
+.catalogo-kicker,
+.day-kicker,
+.catalogo-accent,
+.event-note {
+color: var(--terracota);
 }
 
 .catalogo-title {
-  font-family: var(--font-titulos);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--tinta);
+font-family: var(--font-titulos);
+font-size: clamp(2rem, 4vw, 3.2rem);
+font-weight: 400;
+line-height: 1.1;
+color: var(--tinta);
 }
 
-.catalogo-accent {
-  font-style: italic;
-  color: var(--terracota);
+.catalogo-subtitle,
+.event-desc,
+.event-meta,
+.results-count,
+.calendar-legend,
+.day-count,
+.day-event-meta,
+.day-event-desc {
+color: var(--texto-suave);
 }
 
 .catalogo-subtitle {
-  color: var(--texto-suave);
-  max-width: 620px;
+max-width: 620px;
 }
 
+/* --- 2. BOTÕES DE VISTA E FILTROS --- */
 .view-btn {
-  border: 1px solid var(--linha);
-  background-color: var(--card);
-  color: var(--tinta);
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.5rem 1.1rem;
-  border-radius: 10px;
+border: 1px solid var(--linha);
+background-color: var(--card);
+color: var(--tinta);
+font-weight: 600;
+font-size: 0.85rem;
+padding: 0.5rem 1.1rem;
+border-radius: 10px;
 }
 
-.view-btn.active {
-  background-color: var(--noite);
-  color: var(--texto-claro);
-  border-color: var(--noite);
+.filter-pill {
+border: 1px solid var(--linha);
+background-color: var(--papel);
+color: var(--texto-suave);
+border-radius: 999px;
+padding: 0.28rem 0.85rem;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.15s ease;
 }
 
-/* pesquisa e filtros */
+.view-btn.active,
+.filter-pill:hover,
+.filter-pill.active {
+background-color: var(--noite);
+color: var(--texto-claro);
+border-color: var(--noite);
+}
+
 .filters-panel {
-  background-color: var(--card);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
+background-color: var(--card);
+border: 1px solid var(--linha);
+border-radius: var(--raio);
+box-shadow: var(--sombra);
 }
 
 .search-input,
 .filter-select {
-  background-color: var(--papel);
-  border-color: var(--linha);
-  color: var(--noite);
-}
-
-.filter-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
-
-.filter-pill {
-  border: 1px solid var(--linha);
-  background-color: var(--papel);
-  color: var(--texto-suave);
-  border-radius: 999px;
-  padding: 0.28rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-pill:hover,
-.filter-pill.active {
-  background-color: var(--noite);
-  color: var(--texto-claro);
-  border-color: var(--noite);
+background-color: var(--papel);
+border-color: var(--linha);
+color: var(--noite);
 }
 
 .filters-divider {
-  border-color: var(--linha) !important;
+border-color: var(--linha) !important;
 }
 
 .results-count {
-  font-size: 0.85rem;
-  color: var(--texto-suave);
-  font-weight: 600;
+font-size: 0.85rem;
+font-weight: 600;
 }
 
-/* cartões de eventos */
+/* --- 3. CARTÕES DE EVENTOS --- */
 .event-card {
-  background-color: var(--card);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(9, 19, 40, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+background-color: var(--card);
+border: 1px solid var(--linha);
+border-radius: var(--raio);
+overflow: hidden;
+box-shadow: 0 4px 16px rgba(9, 19, 40, 0.04);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .event-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--sombra);
+transform: translateY(-4px);
+box-shadow: var(--sombra);
 }
 
 .card-img-wrapper {
-  height: 220px;
-  overflow: hidden;
+height: 220px;
+overflow: hidden;
 }
 
 .card-img-top {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+width: 100%;
+height: 100%;
+object-fit: cover;
 }
 
 .card-badges {
-  z-index: 2;
-  pointer-events: none;
+z-index: 2;
+pointer-events: none;
+}
+
+.badge-custom,
+.price-badge {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+border-radius: 999px;
+font-family: var(--font-texto);
+font-weight: 700;
+line-height: 1.1;
 }
 
 .badge-custom {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  padding: 0.3rem 0.8rem;
-  font-family: var(--font-texto);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  color: var(--texto-claro);
-  box-shadow: 0 2px 8px rgba(9, 19, 40, 0.18);
+padding: 0.3rem 0.8rem;
+font-size: 0.72rem;
+letter-spacing: 0.03em;
+color: var(--texto-claro);
+box-shadow: 0 2px 8px rgba(9, 19, 40, 0.18);
 }
 
-.badge-destaque {
-  background-color: var(--azulejo);
-}
-
-.badge-fora {
-  background-color: var(--terracota);
-}
-
-.badge-free {
-  background-color: var(--verde);
-}
+.badge-destaque { background-color: var(--azulejo); }
+.badge-fora { background-color: var(--terracota); }
+.badge-free { background-color: var(--verde); }
 
 .price-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--card);
-  color: var(--noite);
-  border: 1px solid var(--linha);
-  font-family: var(--font-texto);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.1;
-  padding: 0.32rem 0.8rem;
-  border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(9, 19, 40, 0.14);
+background-color: var(--card);
+color: var(--noite);
+border: 1px solid var(--linha);
+font-size: 0.8rem;
+padding: 0.32rem 0.8rem;
+box-shadow: 0 2px 8px rgba(9, 19, 40, 0.14);
 }
 
 .event-category {
-  font-family: var(--font-texto);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--azulejo);
-  text-transform: uppercase;
+color: var(--azulejo);
+}
+
+.event-title,
+.day-event-title,
+.day-title-large,
+.calendar-month {
+font-family: var(--font-titulos);
+color: var(--noite);
 }
 
 .event-title {
-  font-family: var(--font-titulos);
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--noite);
+font-size: 1.35rem;
+font-weight: 500;
+line-height: 1.25;
 }
 
 .event-desc {
-  font-family: var(--font-texto);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--texto-suave);
+font-family: var(--font-texto);
+font-size: 0.88rem;
+line-height: 1.55;
 }
 
 .event-note {
-  font-family: var(--font-texto);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--terracota);
+font-family: var(--font-texto);
+font-size: 0.78rem;
+font-weight: 600;
 }
 
-.event-meta {
-  font-family: var(--font-texto);
-  font-size: 0.82rem;
-  color: var(--texto-suave);
+.event-meta,
+.day-event-meta {
+font-family: var(--font-texto);
+font-size: 0.82rem;
 }
 
 .meta-icon {
-  font-size: 0.85rem;
-  opacity: 0.8;
+font-size: 0.85rem;
+opacity: 0.8;
 }
 
-/*calendário e painel do dia*/
+/* --- 4. CALENDÁRIO E PAINEL DO DIA --- */
 .calendar-card,
 .day-events-panel {
-  background-color: var(--card);
-  border: 1px solid var(--linha);
-  border-radius: 20px;
-  box-shadow: 0 6px 24px rgba(9, 19, 40, 0.04);
+background-color: var(--card);
+border: 1px solid var(--linha);
+border-radius: 20px;
+box-shadow: 0 6px 24px rgba(9, 19, 40, 0.04);
 }
 
 .calendar-month {
-  font-family: var(--font-titulos);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--noite);
+font-size: 1.5rem;
+font-weight: 500;
 }
 
 .day-title-large {
-  font-family: var(--font-titulos);
-  font-size: clamp(1.75rem, 3vw, 2.45rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--noite);
+font-size: clamp(1.75rem, 3vw, 2.45rem);
+font-weight: 400;
+line-height: 1.15;
 }
 
 .cal-nav-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background-color: transparent;
-  color: var(--texto-suave);
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: background-color 0.15s ease, color 0.15s ease;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+border: 1px solid transparent;
+background-color: transparent;
+color: var(--texto-suave);
+font-size: 1.15rem;
+line-height: 1;
+transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .cal-nav-btn:hover {
-  background-color: var(--papel);
-  color: var(--noite);
-  border-color: var(--linha);
+background-color: var(--papel);
+color: var(--noite);
+border-color: var(--linha);
 }
 
 .calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--texto-suave);
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+text-align: center;
+font-size: 0.68rem;
+font-weight: 700;
+letter-spacing: 0.08em;
+color: var(--texto-suave);
 }
 
 .calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 0.25rem;
 }
 
 .cal-day-btn {
-  min-height: 46px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background-color: transparent;
-  color: var(--noite);
-  font-size: 0.9rem;
-  font-weight: 500;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 0.25rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+min-height: 46px;
+border: 1px solid transparent;
+border-radius: 12px;
+background-color: transparent;
+color: var(--noite);
+font-size: 0.9rem;
+font-weight: 500;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 4px;
+padding: 0.25rem;
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .cal-day-btn:hover:not(:disabled) {
-  background-color: var(--papel);
+background-color: var(--papel);
 }
 
 .cal-day-btn.active {
-  background-color: var(--noite);
-  color: var(--texto-claro);
-  font-weight: 700;
+background-color: var(--noite);
+color: var(--texto-claro);
+font-weight: 700;
 }
 
 .cal-day-btn.is-today:not(.active) {
-  border-color: var(--terracota);
+border-color: var(--terracota);
 }
 
 .cal-day-btn.is-empty-month {
-  visibility: hidden;
-  pointer-events: none;
+visibility: hidden;
+pointer-events: none;
 }
 
 .cal-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-height: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 3px;
+min-height: 6px;
 }
 
 .cal-dots .dot {
-  width: 5px;
-  height: 5px;
-  margin-right: 0;
+width: 5px;
+height: 5px;
+margin-right: 0;
 }
 
-.cal-day-btn.active .dot-free {
-  background-color: #7ee0a6;
-}
-
-.cal-day-btn.active .dot-paid {
-  background-color: #8cb4ff;
-}
+.cal-day-btn.active .dot-free { background-color: #7ee0a6; }
+.cal-day-btn.active .dot-paid { background-color: #8cb4ff; }
 
 .calendar-legend {
-  border-top: 1px solid var(--linha);
-  font-size: 0.78rem;
-  color: var(--texto-suave);
+border-top: 1px solid var(--linha);
+font-size: 0.78rem;
 }
 
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 0.35rem;
+.dot,
+.dot-ring {
+display: inline-block;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+margin-right: 0.35rem;
 }
 
-.dot-free {
-  background-color: var(--verde);
-}
-
-.dot-paid {
-  background-color: var(--azulejo);
-}
+.dot-free { background-color: var(--verde); }
+.dot-paid { background-color: var(--azulejo); }
 
 .dot-ring {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid var(--terracota);
-  margin-right: 0.35rem;
+border: 1.5px solid var(--terracota);
 }
 
 .back-today-link {
-  color: var(--terracota);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
+color: var(--terracota);
+font-size: 0.82rem;
+font-weight: 600;
+text-decoration: none;
 }
 
 .back-today-link:hover {
-  text-decoration: underline;
+text-decoration: underline;
 }
 
 .day-events-header {
-  border-bottom: 1px solid var(--linha);
-}
-
-.day-kicker {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--terracota);
+border-bottom: 1px solid var(--linha);
 }
 
 .day-count {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--texto-suave);
+font-size: 0.85rem;
+font-weight: 500;
 }
 
 .day-event-row {
-  display: grid;
-  grid-template-columns: 84px 1fr auto;
-  gap: 1.25rem;
-  align-items: start;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--linha);
+display: grid;
+grid-template-columns: 84px 1fr auto;
+gap: 1.25rem;
+align-items: start;
+padding: 1.35rem 0;
+border-bottom: 1px solid var(--linha);
 }
 
 .day-event-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+border-bottom: none;
+padding-bottom: 0;
 }
 
 .day-event-time-start {
-  font-family: var(--font-titulos);
-  font-size: 1.45rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--texto-suave);
+font-family: var(--font-titulos);
+font-size: 1.45rem;
+font-weight: 400;
+line-height: 1.1;
+color: var(--texto-suave);
 }
 
 .day-event-time-end {
-  font-size: 0.8rem;
-  color: var(--texto-suave);
-  opacity: 0.75;
-  margin-top: 0.2rem;
+font-size: 0.8rem;
+color: var(--texto-suave);
+opacity: 0.75;
+margin-top: 0.2rem;
 }
 
 .day-event-title {
-  font-family: var(--font-titulos);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--noite);
-}
-
-.day-event-meta {
-  font-size: 0.85rem;
-  color: var(--texto-suave);
+font-size: 1.5rem;
+font-weight: 400;
+line-height: 1.2;
 }
 
 .day-event-desc {
-  font-size: 0.9rem;
-  color: var(--texto-suave);
-}
-
-@media (max-width: 575.98px) {
-  .day-event-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
+font-size: 0.9rem;
 }
 
 .footer-desc-limit {
-  max-width: 380px;
+max-width: 380px;
 }
 
-/* modo escuro */
+/* --- 5. LINKS DOS CARTÕES --- */
+.ver-no-calendario-link,
+.event-card .card-link {
+display: inline-flex;
+align-items: center;
+gap: 0.35rem;
+color: var(--terracota);
+font-weight: 500;
+font-size: 0.9rem;
+text-decoration: none !important;
+border-bottom: none !important;
+transition: color 0.2s ease;
+}
+
+.ver-no-calendario-link:hover,
+.ver-no-calendario-link:focus-visible,
+.event-card .card-link:hover,
+.event-card .card-link:focus-visible {
+color: var(--tinta);
+}
+
+/* --- 6. ADAPTAÇÃO RESPONSIVA (375px) --- */
+@media (max-width: 575.98px) {
+.day-event-row {
+grid-template-columns: 1fr;
+gap: 0.5rem;
+}
+}
+
+/* --- 7. MODO ESCURO (data-bs-theme="dark") --- */
 [data-bs-theme="dark"] .catalogo-title,
 [data-bs-theme="dark"] .event-title,
 [data-bs-theme="dark"] .calendar-month,
 [data-bs-theme="dark"] .day-title-large,
 [data-bs-theme="dark"] .day-event-title {
-  color: var(--texto-claro);
+color: var(--texto-claro);
 }
 
 [data-bs-theme="dark"] .filters-panel,
 [data-bs-theme="dark"] .event-card,
 [data-bs-theme="dark"] .calendar-card,
 [data-bs-theme="dark"] .day-events-panel {
-  background-color: rgba(245, 238, 224, 0.05);
-  border-color: rgba(245, 238, 224, 0.15);
+background-color: rgba(245, 238, 224, 0.05);
+border-color: rgba(245, 238, 224, 0.15);
 }
 
 [data-bs-theme="dark"] .search-input,
@@ -468,61 +447,28 @@
 [data-bs-theme="dark"] .cal-nav-btn,
 [data-bs-theme="dark"] .view-btn,
 [data-bs-theme="dark"] .cal-day-btn {
-  background-color: rgba(9, 19, 40, 0.65);
-  color: var(--texto-claro);
-  border-color: rgba(245, 238, 224, 0.2);
+background-color: rgba(9, 19, 40, 0.65);
+color: var(--texto-claro);
+border-color: rgba(245, 238, 224, 0.2);
 }
 
 [data-bs-theme="dark"] .event-desc,
 [data-bs-theme="dark"] .event-meta,
 [data-bs-theme="dark"] .day-event-time-start,
 [data-bs-theme="dark"] .day-event-desc {
-  color: var(--linha);
+color: var(--linha);
 }
 
 [data-bs-theme="dark"] .price-badge {
-  background-color: var(--noite);
-  color: var(--texto-claro);
-  border-color: rgba(245, 238, 224, 0.28);
+background-color: var(--noite);
+color: var(--texto-claro);
+border-color: rgba(245, 238, 224, 0.28);
 }
 
 [data-bs-theme="dark"] .filter-pill.active,
 [data-bs-theme="dark"] .view-btn.active,
 [data-bs-theme="dark"] .cal-day-btn.active {
-  background-color: var(--terracota);
-  color: var(--texto-claro);
-  border-color: var(--terracota);
-}
-
-.ver-no-calendario-link,
-.event-card .card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--terracota);
-  font-weight: 500;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.ver-no-calendario-link:hover,
-.ver-no-calendario-link:focus-visible,
-.event-card .card-link:hover,
-.event-card .card-link:focus-visible {
-  color: var(--tinta); 
-  text-underline-offset: 3px;
-}
-
-.ver-no-calendario-link,
-.ver-no-calendario-link:hover,
-.ver-no-calendario-link:focus,
-.ver-no-calendario-link:focus-visible,
-.event-card .card-link,
-.event-card .card-link:hover,
-.event-card .card-link:focus,
-.event-card .card-link:focus-visible {
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  border-bottom: none !important;
+background-color: var(--terracota);
+color: var(--texto-claro);
+border-color: var(--terracota);
 }

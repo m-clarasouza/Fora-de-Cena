@@ -5,30 +5,8 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #DC6234;
+  color: var(--terracota);
   margin-bottom: 1rem;
-}
-
-/* Estilo do botão Enviar do formulário de contacto */
-.btn-cta-terracota {
-  background-color: #8D1626;
-  color: var(--card) !important;
-  border: none;
-  border-radius: 999px;
-  padding: 0.72rem 1.5rem;
-  font-family: var(--font-texto);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--sombra);
-}
-
-.btn.btn-cta-terracota:hover,
-.btn.btn-cta-terracota:focus,
-.btn.btn-cta-terracota:active {
-  background-color: #8D1626 !important; 
-  color: var(--card) !important;
-  border: none;
 }
 
 .contact-accent {
@@ -36,20 +14,100 @@
   color: var(--terracota);
 }
 
-/* Escurece o selecionador de data no dark mode */
-[data-bs-theme="dark"] input[type="date"].form-control {
-  color: #212529;
-  color-scheme: light;
+.introducao {
+  font-size: 1.05rem;
+  color: var(--texto-suave);
+  max-width: 60ch;
+}
+
+.info-icon,
+.info-label {
+  color: var(--texto-suave);
+}
+
+.info-link {
+  color: var(--azulejo);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.info-link:hover {
+  color: var(--terracota);
+  text-decoration: underline;
+}
+
+.info-text {
+  color: var(--texto-suave);
+}
+
+/* Cartão do Formulário */
+.contact-card {
+  background-color: var(--card);
+  border-color: var(--linha) !important;
+}
+
+.contact-card .form-control {
+  background-color: var(--papel);
+  border-color: var(--linha);
+  color: var(--noite);
+}
+
+.contact-card .form-control:focus {
+  border-color: var(--terracota);
+  box-shadow: 0 0 0 0.25rem rgba(220, 98, 52, 0.25);
+}
+
+/* Botão Enviar */
+.btn-cta-terracota {
+  background-color: var(--tinta);
+  color: var(--texto-claro) !important;
+  border: none;
+  border-radius: 999px;
+  padding: 0.72rem 1.6rem;
+  font-family: var(--font-texto);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: var(--sombra);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-cta-terracota:hover,
+.btn-cta-terracota:focus,
+.btn-cta-terracota:active {
+  background-color: var(--tinta) !important;
+  color: var(--texto-claro) !important;
+  transform: translateY(-2px);
+}
+
+/* Modo Escuro */
+[data-bs-theme="dark"] #contactHeading {
+  color: var(--texto-claro);
+}
+
+[data-bs-theme="dark"] .introducao,
+[data-bs-theme="dark"] .info-icon,
+[data-bs-theme="dark"] .info-label,
+[data-bs-theme="dark"] .info-text {
+  color: var(--linha);
+}
+
+[data-bs-theme="dark"] .info-link {
+  color: var(--terracota);
+}
+
+[data-bs-theme="dark"] .contact-card {
+  background-color: rgba(245, 238, 224, 0.05);
+  border-color: rgba(245, 238, 224, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .contact-card .form-control {
+  background-color: rgba(9, 19, 40, 0.6);
+  border-color: rgba(245, 238, 224, 0.2);
+  color: var(--texto-claro);
 }
 
 [data-bs-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: none;
+  filter: invert(1);
   opacity: 0.85;
   cursor: pointer;
-}
-
-/* Iguala a cor do texto da coluna de contacto à cor clara do tema no dark mode */
-[data-bs-theme="dark"] section[aria-labelledby="contactHeading"] > .col-lg-5 .text-secondary,
-[data-bs-theme="dark"] section[aria-labelledby="contactHeading"] > .col-lg-5 .text-muted {
-  color: var(--texto-claro) !important;
 }

@@ -243,23 +243,5 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Script do Dark / Light Mode -->
-  <script>
-    const htmlEl = document.documentElement;
-    const btn = document.getElementById('toggleTheme');
-
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    htmlEl.setAttribute('data-bs-theme', savedTheme);
-    btn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-    btn.addEventListener('click', () => {
-      const currentTheme = htmlEl.getAttribute('data-bs-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-bs-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
-      btn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
-    });
-  </script>
-
 </body>
 </html>
