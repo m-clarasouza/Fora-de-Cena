@@ -1,4 +1,4 @@
-//* Adaptar o formulário dinamicamente de acordo como assunto que o utilizador escolher
+//* Adaptar o formulário dinamicamente de acordo com o assunto que o utilizador escolher
 
 (function () {
   "use strict";
@@ -21,44 +21,54 @@
     }
   };
 
-
   //* Função para iniciar o formulário de contacto
-
   function iniciarFormularioContacto() {
     const form = document.getElementById("contactForm");
     const botoes = document.querySelectorAll(".subject-btn");
     const inputAssunto = document.getElementById("assuntoInput");
     const linhaDataLocal = document.getElementById("linhaDataLocal");
+    const dataEventoInput = document.getElementById("dataEvento");
+    const localInput = document.getElementById("local");
     const mensagemLabel = document.getElementById("mensagemLabel");
     const mensagemInput = document.getElementById("mensagem");
     const feedbackBox = document.getElementById("formFeedback");
 
     if (!form) return;
 
-    //* Alterna o assunto 
-    
+    function aplicarAssunto(assunto) {
+      const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Propor evento"];
+
+      botoes.forEach((b) => {
+        const ativo = b.dataset.subject === assunto;
+        b.classList.toggle("btn-dark", ativo);
+        b.classList.toggle("btn-outline-secondary", !ativo);
+        b.setAttribute("aria-pressed", String(ativo));
+      });
+
+      if (inputAssunto) inputAssunto.value = assunto;
+
+      if (linhaDataLocal) {
+        linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
+      }
+
+      if (!config.mostrarDataLocal) {
+        if (dataEventoInput) dataEventoInput.value = "";
+        if (localInput) localInput.value = "";
+      }
+
+      if (mensagemLabel) mensagemLabel.textContent = config.label;
+      if (mensagemInput) mensagemInput.placeholder = config.placeholder;
+    }
+
+    //* Alterna o assunto
     botoes.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const assunto = btn.dataset.subject;
-        const config = CONFIG_ASSUNTOS[assunto] || CONFIG_ASSUNTOS["Outro"];
-
-        botoes.forEach((b) => {
-          const ativo = b === btn;
-          b.classList.toggle("btn-dark", ativo);
-          b.classList.toggle("btn-outline-secondary", !ativo);
-          b.setAttribute("aria-pressed", String(ativo));
-        });
-
-        if (inputAssunto) inputAssunto.value = assunto;
-
-        if (linhaDataLocal) {
-          linhaDataLocal.classList.toggle("d-none", !config.mostrarDataLocal);
-        }
-
-        if (mensagemLabel) mensagemLabel.textContent = config.label;
-        if (mensagemInput) mensagemInput.placeholder = config.placeholder;
+        aplicarAssunto(btn.dataset.subject);
       });
     });
+
+    // Garante o estado inicial ao carregar a página
+    aplicarAssunto(inputAssunto && inputAssunto.value ? inputAssunto.value : "Propor evento");
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -104,16 +114,7 @@
         feedbackBox.classList.remove("d-none");
 
         form.reset();
-
-        if (linhaDataLocal) {
-          linhaDataLocal.classList.remove("d-none");
-        }
-        if (mensagemLabel) {
-          mensagemLabel.textContent = CONFIG_ASSUNTOS["Propor evento"].label;
-        }
-        if (mensagemInput) {
-          mensagemInput.placeholder = CONFIG_ASSUNTOS["Propor evento"].placeholder;
-        }
+        aplicarAssunto("Propor evento");
 
         setTimeout(() => {
           [nome, email, mensagem].forEach((el) => el.classList.remove("is-valid"));
