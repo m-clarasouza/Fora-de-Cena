@@ -87,3 +87,21 @@ Fora-de-Cena/
 ├── img/
 ├── icons/
 └── README.md
+
+🖼️ Imagens e Direitos
+As imagens foram obtidas por pesquisa na internet e pertencem aos respetivos autores. Uso exclusivamente académico.
+
+📱 Responsivo
+O site foi testado nas larguras de 375 px, 768 px e 1280 px, sem scroll horizontal. O menu passa a hambúrguer abaixo dos 992 px e os cartões reorganizam-se (1 coluna no telemóvel, 2 no tablet e 4 em ecrã grande).
+
+🚀 Como ver o projeto
+Online: https://m-clarasouza.github.io/Fora-de-Cena/
+
+Localmente:
+
+Bash
+git clone [https://github.com/m-clarasouza/Fora-de-Cena.git](https://github.com/m-clarasouza/Fora-de-Cena.git)
+cd Fora-de-Cena
+Depois, abrir o index.html no navegador.
+
+Nota: O formulário de contacto valida os campos e mostra o feedback no navegador, mas não envia emails: para isso seria preciso um servidor ou um serviço externo.
