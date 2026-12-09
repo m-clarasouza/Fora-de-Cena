@@ -1,3 +1,5 @@
+//* Adaptar o formulário dinamicamente de acordo como assunto que o utilizador escolher
+
 (function () {
   "use strict";
 
@@ -19,6 +21,9 @@
     }
   };
 
+
+  //* Função para iniciar o formulário de contacto
+
   function iniciarFormularioContacto() {
     const form = document.getElementById("contactForm");
     const botoes = document.querySelectorAll(".subject-btn");
@@ -30,6 +35,8 @@
 
     if (!form) return;
 
+    //* Alterna o assunto 
+    
     botoes.forEach((btn) => {
       btn.addEventListener("click", () => {
         const assunto = btn.dataset.subject;

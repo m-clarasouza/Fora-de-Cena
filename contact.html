@@ -70,8 +70,8 @@
   </nav>
   </header>
 
-  <!-- SECÇÃO: CONTACTO -->
-   <!-- PRINCIPAL -->
+  <!-- Contacto -->
+   <!-- Cabeçalho e texto introdutório -->
   <main class="flex-grow-1 py-5">
     <div class="container-fluid px-3 px-md-4 px-lg-5">
       <section aria-labelledby="contactHeading">
@@ -85,27 +85,29 @@
               Concerto em casa, leitura, oficina, exposição numa garagem? Envia-nos os detalhes.
               Também gostamos de ouvir sugestões, críticas e propostas de parceria.
             </p>
+
+            <!-- Lista de canais de contacto -->
         <div class="d-flex flex-column gap-4">
           <div class="d-flex align-items-start gap-3">
-            <i class="bi bi-envelope text-secondary fs-5" aria-hidden="true"></i>
+            <i class="bi bi-envelope info-icon fs-5" aria-hidden="true"></i>
             <div>
-              <div class="text-uppercase text-muted fw-semibold small">Email</div>
-              <a href="mailto:ola@foradecena.pt" class="text-secondary text-decoration-none">ola@foradecena.pt</a>
+              <div class="text-uppercase info-label fw-semibold small">Email</div>
+              <a href="mailto:ola@foradecena.pt" class="info-link">ola@foradecena.pt</a>
             </div>
           </div>
 
           <div class="d-flex align-items-start gap-3">
-            <i class="bi bi-instagram text-secondary fs-5" aria-hidden="true"></i>
+            <i class="bi bi-instagram info-icon fs-5" aria-hidden="true"></i>
             <div>
-              <div class="text-uppercase text-muted fw-semibold small">Instagram</div>
-              <a href="https://instagram.com/foradecena.porto" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none">@foradecena.porto</a>
+              <div class="text-uppercase info-label fw-semibold small">Instagram</div>
+              <a href="https://instagram.com/foradecena.porto" target="_blank" rel="noopener noreferrer" class="info-link">@foradecena.porto</a>
             </div>
           </div>
 
           <div class="d-flex align-items-start gap-3">
-            <i class="bi bi-geo-alt text-secondary fs-5" aria-hidden="true"></i>
+            <i class="bi bi-geo-alt info-icon fs-5" aria-hidden="true"></i>
             <div>
-              <div class="text-uppercase text-muted fw-semibold small">Onde estamos</div>
+              <div class="text-uppercase info-label fw-semibold small">Onde estamos</div>
               <span class="text-secondary">Porto, Portugal</span>
             </div>
           </div>
@@ -121,7 +123,7 @@
           <form id="contactForm" action="#" method="POST" novalidate>
           
 
-            <!-- Assunto -->
+            <!-- Seletor de Assunto: alterna o estado ativo e adapta os campos abaixo via JS -->
             <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
               <span class="text-uppercase text-secondary fw-semibold small me-2">Assunto</span>
               <button type="button" class="btn btn-dark btn-sm subject-btn" data-subject="Propor evento">Propor evento</button>
@@ -130,7 +132,7 @@
               <input type="hidden" id="assuntoInput" name="assunto" value="Propor evento">
             </div>
 
-            <!-- Nome e Email -->
+            <!-- Campos obrigatórios: Nome e Email -->
             <div class="row g-3 mb-4">
               <div class="col-md-6">
                 <label for="nome" class="form-label text-uppercase text-secondary fw-semibold small">Nome *</label>
@@ -142,8 +144,6 @@
                 <input type="email" class="form-control" id="email" name="email" required>
               <div class="invalid-feedback">Introduz um endereço de email válido.</div></div>
             </div>
-          
-          
 
             <!-- Data e Local -->
             <div class="row g-3 mb-4" id="linhaDataLocal">
@@ -157,7 +157,7 @@
               </div>
             </div>
 
-            <!-- Mensagem -->
+            <!-- Mensagem (a etiqueta e o placeholder - texto de exemplo - mudam conforme o assunto via JS) -->
             <div class="mb-4">
               <label for="mensagem" id="mensagemLabel" class="form-label text-uppercase text-secondary fw-semibold small">Fala-nos do evento</label>
               <textarea
@@ -169,7 +169,7 @@
                 required></textarea>
             </div>
 
-            <!-- Botão Enviar -->
+            <!-- Botão de submissão do formulário -->
             <button type="submit" class="btn btn-cta-terracota">Enviar mensagem</button>
           </form>
         </div>
