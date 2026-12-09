@@ -5,26 +5,26 @@
 /* ---------- 1. TÍTULO DA PÁGINA ---------- */
 
 .titulo-galeria {
-  padding-bottom: 2rem;
+  padding-bottom: 32px;
 }
 
 /* Texto pequeno em maiúsculas por cima do título */
 .etiqueta {
   font-family: var(--font-texto);
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--terracota);
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 /* Título em Fraunces normal (400), mais pequeno no telemóvel e maior a partir de 992px (regra abaixo) */
 .titulo-galeria h1 {
-  font-size: 2.2rem;
+  font-size: 35px;
   font-weight: 400;
   color: var(--noite);
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 /* O "em cena" do título fica em itálico e a terracota */
@@ -33,7 +33,7 @@
 }
 
 .introducao {
-  font-size: 1.05rem;
+  font-size: 17px;
   color: var(--texto-suave);
   max-width: 60ch; /* Limito a linha a ~60 letras para se ler bem. A frase cabe toda numa linha */
 }
@@ -41,7 +41,7 @@
 /* No computador o título fica maior */
 @media (min-width: 992px) {
   .titulo-galeria h1 {
-    font-size: 3.5rem;
+    font-size: 56px;
   }
 }
 
@@ -81,19 +81,19 @@
   right: 0;
   bottom: 0;
   text-align: left;
-  padding: 3rem 1.5rem 2.5rem;
+  padding: 48px 24px 40px;
   background: linear-gradient(to top, rgba(9, 19, 40, 0.8), transparent);
 }
 
 /* Na legenda, a etiqueta e o título ficam claros (--texto-claro) para se lerem sobre a foto */
 .legenda-carrossel .etiqueta {
   color: var(--texto-claro);
-  margin-bottom: 0.25rem;
+  margin-bottom: 4px;
 }
 
 .legenda-carrossel h2 {
   color: var(--texto-claro);
-  font-size: 1.6rem;
+  font-size: 26px;
   font-weight: 400;
   margin-bottom: 0;
 }
@@ -101,18 +101,18 @@
 /* No computador há mais espaço: a legenda ganha mais margem e o título cresce */
 @media (min-width: 992px) {
   .legenda-carrossel {
-    padding: 4rem 3rem 3rem;
+    padding: 64px 48px 48px;
   }
 
   .legenda-carrossel h2 {
-    font-size: 2.4rem;
+    font-size: 38px;
   }
 }
 
 /* ---------- 3. GRELHA DE FOTOS ---------- */
 
 .grelha-fotos {
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 
 /* margin: 0 tira a margem que o browser põe por defeito nos figure */
@@ -137,9 +137,9 @@
 
 /* Legenda pequena e cinzenta (--texto-suave) por baixo de cada foto */
 .foto-grelha figcaption {
-  font-size: 0.85rem;
+  font-size: 14px;
   color: var(--texto-suave);
-  margin-top: 0.5rem;
+  margin-top: 8px;
 }
 
 /* ---------- DARK MODE ---------- */
@@ -158,22 +158,22 @@
 
 /* Espaço entre a galeria e as FAQ */
 .faq {
-  padding-top: 4rem;
+  padding-top: 64px;
 }
 
 /* O "Dúvidas?" usa o mesmo tamanho dos títulos de secção da página Sobre */
 .faq h2 {
-  font-size: 2.5rem;
+  font-size: 40px;
   font-weight: 400;
   color: var(--noite);
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 /* Botão "Falar connosco": terracota e em forma de pill (igual ao da página Sobre) */
 .botao-principal {
   display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.75rem 1.75rem;
+  margin-top: 8px;
+  padding: 12px 28px;
   border-radius: 999px;
   background-color: var(--terracota);
   color: var(--texto-claro);
@@ -197,7 +197,7 @@
   --bs-accordion-btn-color: var(--noite);
   --bs-accordion-active-bg: var(--areia);
   --bs-accordion-active-color: var(--tinta);
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(220, 98, 52, 0.35); /* terracota transparente */
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(220, 98, 52, 0.35); /* terracota transparente */
 }
 
 /* Perguntas com peso 500, um pouco mais fortes que o texto normal */
@@ -225,7 +225,7 @@
 
 @media (min-width: 992px) {
   .faq h2 {
-    font-size: 3rem;
+    font-size: 48px;
   }
 }
 

@@ -1,20 +1,20 @@
 /* Margens laterais iguais às do header e do footer */
 .contentor {
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 @media (min-width: 768px) {
   .contentor {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
 @media (min-width: 992px) {
   .contentor {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 48px;
+    padding-right: 48px;
   }
 }
 
@@ -25,32 +25,32 @@
 .numeros,
 .valores,
 .equipa {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 
 /* Texto pequeno em maiúsculas que aparece por cima dos títulos */
 .etiqueta {
   font-family: var(--font-texto);
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--terracota);
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 /* Títulos das secções (h2) */
 .titulo-seccao {
-  font-size: 2.5rem;
+  font-size: 40px;
   font-weight: 400;
   color: var(--noite); /* --noite: quase preto, para o texto sobre fundo claro */
-  margin-bottom: 2rem;
+  margin-bottom: 32px;
 }
 
 @media (min-width: 992px) {
   .titulo-seccao {
-    font-size: 3rem;
+    font-size: 48px;
   }
 }
 
@@ -74,19 +74,19 @@
 }
 
 .quem-somos {
-  padding-top: 1.5rem;
+  padding-top: 24px;
 }
 
 .titulo-pagina h1 {
-  font-size: 2.2rem;
+  font-size: 35px;
   font-weight: 400;
   max-width: 20ch; /* corta a linha a ~20 letras para o título não ficar muito comprido */
 }
 
-/* No computador o título cresce para 3.5rem */
+/* No computador o título cresce para 56px */
 @media (min-width: 992px) {
   .titulo-pagina h1 {
-    font-size: 3.5rem;
+    font-size: 56px;
   }
 }
 
@@ -110,7 +110,7 @@
 }
 
 .texto-quem-somos p {
-  font-size: 1.05rem;
+  font-size: 17px;
   line-height: 1.7;
   color: var(--texto-suave);
 }
@@ -119,7 +119,7 @@
 
 .cartao-historia {
   height: 100%; /* os 3 cartões ficam com a mesma altura */
-  padding: 1.5rem;
+  padding: 24px;
   background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
@@ -129,12 +129,12 @@
 .numero-historia {
   display: block;
   font-family: var(--font-titulos);
-  font-size: 3.5rem;
+  font-size: 56px;
   font-weight: 300;
   line-height: 1;
   color: var(--terracota);
   opacity: 0.35; /* 35% visível = terracota bem suave */
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 /* Título do cartão quase preto, texto em --texto-suave para dar hierarquia */
@@ -153,14 +153,14 @@
 .missao {
   background-color: var(--noite);
   color: var(--texto-claro);
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: 64px;
+  padding-bottom: 64px;
   text-align: center;
 }
 
 .missao-texto {
   font-family: var(--font-titulos);
-  font-size: 1.6rem;
+  font-size: 26px;
   line-height: 1.4;
   max-width: 40ch;
   margin: 0 auto; /* centra o parágrafo */
@@ -168,7 +168,7 @@
 
 @media (min-width: 992px) {
   .missao-texto {
-    font-size: 2.2rem;
+    font-size: 35px;
   }
 }
 
@@ -185,7 +185,7 @@
 /* Cada número: alinhado à esquerda, com espaço à volta */
 .numero {
   text-align: left;
-  padding: 2rem 1rem;
+  padding: 32px 16px;
   border-right: 1px solid var(--linha); /* linha a separar os números */
 }
 
@@ -194,19 +194,19 @@
   border-right: none;
 }
 
-/* Número grande em Fraunces. No telemóvel é 2.5rem e no tablet 4rem (regra no fim da secção) */
+/* Número grande em Fraunces. No telemóvel é 40px e no tablet 64px (regra no fim da secção) */
 .numero-valor {
   font-family: var(--font-titulos);
-  font-size: 2.5rem;
+  font-size: 40px;
   font-weight: 400;
   line-height: 1;
   color: var(--noite);
-  margin-bottom: 0.75rem;
+  margin-bottom: 12px;
 }
 
 /* Legenda pequena, em maiúsculas e com letras afastadas */
 .numero-legenda {
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -216,11 +216,11 @@
 
 @media (min-width: 768px) {
   .numero {
-    padding: 2.5rem 2rem;
+    padding: 40px 32px;
   }
 
   .numero-valor {
-    font-size: 4rem;
+    font-size: 64px;
   }
 }
 
@@ -229,17 +229,17 @@
 /* Linha fina por cima de cada valor */
 .valor {
   border-top: 2px solid var(--noite);
-  padding-top: 1.5rem;
+  padding-top: 24px;
 }
 
 /* "01, 02, 03" em itálico terracota, a mesma ideia dos números da História */
 .valor-numero {
   font-family: var(--font-titulos);
   font-style: italic;
-  font-size: 2.5rem;
+  font-size: 40px;
   line-height: 1;
   color: var(--terracota);
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 .valor h3 {
@@ -255,7 +255,7 @@
 /* text-align: center: foto, nome e bio centrados no cartão */
 .cartao-equipa {
   height: 100%;
-  padding: 1.5rem;
+  padding: 24px;
   text-align: center;
   background-color: var(--background-color, #FFFFFF);
   border: 1px solid var(--linha);
@@ -269,17 +269,17 @@
   height: 96px;
   object-fit: cover; /* corta a foto sem a deformar */
   border-radius: 50%; /* 50% = círculo perfeito */
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 
 .cartao-equipa h3 {
-  font-size: 1.25rem;
+  font-size: 20px;
   color: var(--noite); /* quase preto */
 }
 
 /* Texto pequeno em --texto-suave. margin-bottom: 0 para não sobrar espaço no fundo do cartão */
 .bio {
-  font-size: 0.9rem;
+  font-size: 14px;
   color: var(--texto-suave);
   margin-bottom: 0;
 }
@@ -290,8 +290,8 @@
 .convite {
   background-color: var(--azulejo);
   color: var(--texto-claro);
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 
 /* No telemóvel: título e botão um por baixo do outro.
@@ -300,7 +300,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 @media (min-width: 992px) {
@@ -319,7 +319,7 @@
 /* Botão principal: terracota e em forma de "pill" */
 .botao-principal {
   display: inline-block;
-  padding: 0.75rem 1.75rem;
+  padding: 12px 28px;
   border-radius: 999px;
   background-color: var(--terracota);
   color: var(--texto-claro);
