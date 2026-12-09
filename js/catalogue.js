@@ -1,17 +1,16 @@
-/*
-   catalogue.js — dados dos eventos + lógica do catálogo e da página inicial
+/*catalogue.js — dados dos eventos + lógica do catálogo e da página inicial
 
    Este ficheiro é carregado em DUAS páginas:
-   - catalogue.html -> iniciar():        cartões (F1), filtros e pesquisa (F2) e calendário
-   - index.html     -> atualizarInicio(): contadores e secção "Hoje"
+- catalogue.html -> iniciar():        cartões (F1), filtros e pesquisa (F2) e calendário
+- index.html     -> atualizarInicio(): contadores, secção "Hoje" e links "Para não perder"
    Cada função verifica se os elementos da página existem; se não existirem, não faz nada.
 
    Ordem do ficheiro:
-   1. Utilitários (funções pequenas de ajuda)
-   2. Dados (o array de eventos)
-   3. Estado guardado (localStorage) e leitura do endereço (URL)
-   4. Página do catálogo
-   5. Página inicial
+1. Utilitários (funções pequenas de ajuda)
+2. Dados (o array de eventos)
+3. Estado guardado (localStorage) e leitura do endereço (URL)
+4. Página do catálogo
+5. Página inicial
    */
 
 // IIFE: tudo fica "fechado" aqui dentro e não choca com variáveis de outros ficheiros (ex.: script.js)
@@ -407,7 +406,7 @@
     }
   }
 
-  /*4. PÁGINA DO CATÁLOGO */
+  /* 4. PÁGINA DO CATÁLOGO */
 
   function iniciar() {
     const catalogList = document.getElementById("catalogList");
@@ -869,7 +868,42 @@
     atualizarTudo();
   }
 
-  /*5. PÁGINA INICIAL (secção "Hoje" e contadores) */
+  /* 5. PÁGINA INICIAL (secção "Hoje", contadores e links "Para não perder") */
+
+  // =========================================================================
+  // Procura no EVENTOS_CALENDARIO a próxima ocorrência (>= HOJE_ISO) de cada
+  // evento recorrente (quintas e sextas) e do clube do livro, atualizando os
+  // links dos 3 destaques "Para não perder" no index.html para abrirem o
+  // calendário do catálogo exatamente nesse dia (#calendario?dia=AAAA-MM-DD).
+  // =========================================================================
+  function proximaDataEventoRecorrente(palavraChave) {
+    const termo = normalizar(palavraChave);
+    const datas = EVENTOS_CALENDARIO
+      .filter((e) => normalizar(e.titulo).includes(termo) || normalizar(e.categoriaLabel).includes(termo))
+      .map((e) => e.dataISO)
+      .sort();
+
+    return datas.find((iso) => iso >= HOJE_ISO) || datas[datas.length - 1] || null;
+  }
+
+  function atualizarLinksParaNaoPerder() {
+    const proximaQuintaMaracatu = proximaDataEventoRecorrente("maracatu"); // toda quinta-feira
+    const proximaSextaBamu = proximaDataEventoRecorrente("bamu");         // toda sexta-feira
+    const dataClubeLivro = proximaDataEventoRecorrente("once upon");       // 2026-12-19
+
+    document.querySelectorAll('a[href*="catalogue.html"]').forEach((link) => {
+      const cartao = link.closest("article, .card, .destaque-card, .col-md-4, .col-lg-4, div");
+      const textoContexto = normalizar(`${link.textContent} ${cartao ? cartao.textContent : ""}`);
+
+      if (proximaQuintaMaracatu && (textoContexto.includes("maracatu") || textoContexto.includes("quinta"))) {
+        link.setAttribute("href", `catalogue.html#calendario?dia=${proximaQuintaMaracatu}`);
+      } else if (proximaSextaBamu && (textoContexto.includes("bamu") || textoContexto.includes("sexta"))) {
+        link.setAttribute("href", `catalogue.html#calendario?dia=${proximaSextaBamu}`);
+      } else if (dataClubeLivro && (textoContexto.includes("once upon") || textoContexto.includes("clube"))) {
+        link.setAttribute("href", `catalogue.html#calendario?dia=${dataClubeLivro}`);
+      }
+    });
+  }
 
   // Preenche a secção "Hoje" do index.html: data, link do calendário e lista de eventos.
   // Os ids têm de existir no HTML: todayList, todayKicker, titulo-hoje, todayCalendarLink.
@@ -952,11 +986,14 @@
       elGratis.textContent = String(EVENTOS_CARTOES.filter((e) => Number(e.preco) === 0).length);
     }
 
+    // [ALTERAÇÃO NOVA] Atualiza os links dos 3 destaques "Para não perder" na página inicial
+    atualizarLinksParaNaoPerder();
+
     renderHoje();
   }
 
   /* ARRANQUE
-     O <script> tem "defer", por isso o HTML já está lido quando chegamos aqui*/
+     O <script> tem "defer", por isso o HTML já está lido quando chegamos aqui */
   iniciar();
   atualizarInicio();
 })();
