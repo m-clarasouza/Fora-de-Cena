@@ -9,6 +9,7 @@
   margin-bottom: 1rem;
 }
 
+/* Deixa o texto em itálico e traz a cor da variável */
 .contact-accent {
   font-style: italic;
   color: var(--terracota);
@@ -26,9 +27,10 @@
 }
 
 .info-link {
-  color: var(--azulejo);
+  color: var(--texto-suave);
   text-decoration: none;
   font-weight: 500;
+  transition: color 0.2s ease;
 }
 
 .info-link:hover {
@@ -71,6 +73,7 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+ /* Cor do botão ao passar o rato, quando o botão está selecionado e no instante em que é clicado */
 .btn-cta-terracota:hover,
 .btn-cta-terracota:focus,
 .btn-cta-terracota:active {
